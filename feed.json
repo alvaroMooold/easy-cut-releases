@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "2026-11-22-boas-vindas",
+      "type": "news",
+      "date": "2026-11-22",
+      "title": "Bem-vindo ao Easy Cut!",
+      "body": "Arraste suas fotos e uma música, clique em “Criar slideshow automático” e escolha um estilo. Em poucos minutos seu vídeo está pronto.\n\nNovidades e atualizações aparecem aqui no sino.",
+      "products": ["easy-cut"]
+    }
+  ]
+}
