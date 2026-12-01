@@ -4,13 +4,29 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data: blob: media:; media-src 'self' blob: media:; connect-src 'self' media: blob: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self'"
+      content="default-src 'self'; img-src 'self' data: blob: media:; media-src 'self' blob: media:; connect-src 'self' media: blob: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:"
     />
+    <meta name="theme-color" content="#161618" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>Easy Cut</title>
-    <script type="module" crossorigin src="./assets/index-DZzCwbaW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Do46xA0D.css">
+    <script type="module" crossorigin src="./assets/index-YJpil7_4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D5yH4nVN.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Aparece só enquanto a interface carrega (o React troca este conteúdo). -->
+      <div style="height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #0e0e10; color: #8a8a93; font: 13px -apple-system, 'Segoe UI', sans-serif">
+        <svg viewBox="0 0 1000 1000" width="72" height="72" aria-hidden="true">
+          <rect width="1000" height="1000" rx="200" fill="#070512" />
+          <g fill="#AFCC52">
+            <path d="M433.052 744.706L239 820L239 180L433.052 274.118L433.052 744.706Z" />
+            <path d="M630.985 714.933L495.149 781.212L495.149 218.788L630.985 294.535L630.985 714.933Z" />
+            <path d="M761 675.695L693.082 732.727L693.082 267.273L761 331.664L761 675.695Z" />
+          </g>
+        </svg>
+        <span>Abrindo o Easy Cut…</span>
+      </div>
+    </div>
   </body>
 </html>
