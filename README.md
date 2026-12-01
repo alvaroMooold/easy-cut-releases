@@ -2,6 +2,8 @@
 
 Instaladores oficiais do **Easy Cut**, editor de vídeo simples para slideshows de fotos com trilha sonora.
 
+🌐 Site: **[alvaromooold.github.io/easy-cut-releases](https://alvaromooold.github.io/easy-cut-releases/)** · Versão online: **[/app](https://alvaromooold.github.io/easy-cut-releases/app/)**
+
 👉 Baixe a versão mais recente em **[Releases](../../releases/latest)**:
 
 | Sistema | Arquivo |
