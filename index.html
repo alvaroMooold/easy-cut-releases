@@ -3,31 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%201000%22%3E%0D%0A%20%20%3Crect%20width%3D%221000%22%20height%3D%221000%22%20rx%3D%22200%22%20fill%3D%22%23070512%22%2F%3E%0D%0A%20%20%3Cg%20fill%3D%22%23AFCC52%22%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M433.052%20744.706L239%20820L239%20180L433.052%20274.118L433.052%20744.706Z%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M630.985%20714.933L495.149%20781.212L495.149%20218.788L630.985%20294.535L630.985%20714.933Z%22%2F%3E%0D%0A%20%20%20%20%3Cpath%20d%3D%22M761%20675.695L693.082%20732.727L693.082%20267.273L761%20331.664L761%20675.695Z%22%2F%3E%0D%0A%20%20%3C%2Fg%3E%0D%0A%3C%2Fsvg%3E%0D%0A">
-<meta property="og:title" content="Easy Cut — fotos e música viram vídeo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221645.27%20594.24%2082.09%2082.09%22%20width%3D%2282.09%22%20height%3D%2282.09%22%3E%0A%20%20%3Cpath%20fill%3D%22%23cbef48%22%20d%3D%22M1716.227%20668.455L1666.705%20675.415C1660.142%20676.337%201654.074%20671.765%201653.151%20665.202L1646.191%20615.679C1645.269%20609.116%201649.842%20603.048%201656.404%20602.126L1705.927%20595.166C1712.49%20594.244%201718.558%20598.816%201719.48%20605.379L1726.44%20654.902C1727.362%20661.465%201722.79%20667.533%201716.227%20668.455%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%232b3138%22%20d%3D%22M1709.443%20638.066L1679.21%20638.066C1680.82%20639.333%201682.272%20640.786%201683.54%20642.396L1683.54%20641.073L1689.091%20641.073L1689.091%20658.418L1683.54%20658.418C1683.54%20647.178%201674.427%20638.066%201663.187%20638.066L1663.187%20632.515L1693.42%20632.515C1691.81%20631.248%201690.358%20629.795%201689.091%20628.186C1685.617%20623.778%201683.54%20618.213%201683.54%20612.163L1689.091%20612.163C1689.091%20623.403%201698.203%20632.515%201709.443%20632.515Z%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+<meta property="og:title" content="EasyCut — fotos e música viram vídeo">
 <meta property="og:description" content="Editor de vídeo gratuito para Mac e Windows.">
-<title>Easy Cut</title>
+<title>EasyCut</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Easy Cut: editor de vídeo gratuito para transformar fotos e músicas em vídeos, com cara de Premiere e DaVinci e simples para quem nunca editou.">
+<meta name="description" content="EasyCut: editor de vídeo gratuito para transformar fotos e músicas em vídeos, com cara de Premiere e DaVinci e simples para quem nunca editou.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Pliant;src:url(fonts/Pliant-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pliant;src:url(fonts/Pliant-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Pliant;src:url(fonts/Pliant-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Pliant;src:url(fonts/Pliant-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 /* VOICE occasion: lançamento de um app gratuito, confiante e caloroso
    IDEA a página é o próprio editor: monitor + linha do tempo rodando, cortes na batida
-   PICTURE mock do Easy Cut em loop (fotos desenhadas, transições variadas, agulha, forma de onda)
-   COLOUR Noite #070512 de fundo, Papel #F4F5EE de texto, Lima #AFCC52 como destaque, azul do app nos detalhes
-   TYPE Inter Tight 800 (títulos) + Inter (texto), JetBrains Mono só no timecode
+   PICTURE mock do EasyCut em loop (fotos desenhadas, transições variadas, agulha, forma de onda)
+   COLOUR Carvão #1A1B1D de fundo, Nuvem #FAFBFC de texto, Lima #CBEF48 como destaque, azul do app nos detalhes
+   TYPE Pliant Bold (títulos) + Pliant (texto), JetBrains Mono só no timecode; o mock do app usa a fonte do sistema
    LAYOUT laptop: título e downloads em cima, editor em largura total embaixo; celular: título, editor, botões */
-:root{color-scheme:dark;--bg:#070512;--bg2:#14111f;--bg3:#241f36;--ink:#f4f5ee;--mute:#b9b7c7;--dim:#8a879c;--lime:#afcc52;--lime2:#c9de86;--blue:#3b82f6;--line:rgb(255 255 255/.09)}
+:root{color-scheme:dark;--bg:#1a1b1d;--bg2:#232529;--bg3:#33373d;--ink:#fafbfc;--mute:#bcc2c7;--dim:#959da3;--lime:#cbef48;--lime2:#daf57a;--graf:#2b3138;--blue:#3b82f6;--line:rgb(255 255 255/.09)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pliant,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6.2vw,76px);font-weight:800}
-h2{font-size:clamp(30px,4vw,48px);font-weight:800}
-h3{font-size:20px;font-weight:700;line-height:1.2}
+h1,h2,h3{font-family:Pliant,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.2vw,76px);font-weight:600}
+h2{font-size:clamp(30px,4vw,48px);font-weight:600}
+h3{font-size:20px;font-weight:600;line-height:1.2}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -40,11 +44,11 @@ p{margin:0}
 .btn small{font-weight:500;opacity:.75}
 .btn svg{width:20px;height:20px;flex:none}
 /* navegação */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgb(7 5 18/.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgb(26 27 29/.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
 .nav{display:flex;align-items:center;gap:24px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font:800 19px "Inter Tight",sans-serif;text-decoration:none;letter-spacing:-.01em}
-.brand svg{width:32px;height:32px;border-radius:8px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand svg{height:34px;width:auto;aspect-ratio:317.51/82.09}
 .nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mute)}
 .nav .links a{text-decoration:none}
 .nav .links a:hover{color:var(--ink)}
@@ -60,7 +64,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hl{color:var(--lime)}
 @media(max-width:860px){.hero-top{grid-template-columns:minmax(0,1fr);gap:24px}}
 /* editor (picture) */
-.app{border-radius:14px 14px 0 0;background:#161618;border:1px solid rgb(255 255 255/.1);border-bottom:0;box-shadow:0 -1px 0 rgb(255 255 255/.04) inset;overflow:hidden}
+.app{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:14px 14px 0 0;background:#161618;border:1px solid rgb(255 255 255/.1);border-bottom:0;box-shadow:0 -1px 0 rgb(255 255 255/.04) inset;overflow:hidden}
 .app-bar{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;background:#111113;border-bottom:1px solid #000;font-size:13px;color:#9a9aa3}
 .app-bar .dots{display:flex;gap:6px}.app-bar .dots i{width:11px;height:11px;border-radius:50%;background:#3a3a3f}
 .app-bar b{color:#e8e8ea;font-weight:600}
@@ -69,7 +73,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .app-bar .exp{background:var(--blue);color:#fff;border-radius:6px;padding:4px 10px;font-weight:600}
 .app-body{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:1px;background:#000}
 .pane{background:#1a1a1c;padding:12px;font-size:12px;color:#9a9aa3}
-.pane h4{margin:0 0 10px;font:600 12px Inter,sans-serif;color:#e8e8ea}
+.pane h4{margin:0 0 10px;font:600 12px system-ui,sans-serif;color:#e8e8ea}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .media i{aspect-ratio:16/10;border-radius:4px;display:block}
 .prop{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #232326}
@@ -83,7 +87,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tracks{position:relative;margin-left:86px;margin-right:14px}
 .trk{position:relative;height:46px;margin-bottom:6px}
 .trk.a{height:42px}
-.lbl{position:absolute;left:-76px;top:50%;transform:translateY(-50%);font:600 11px Inter,sans-serif;color:#cfcfd5;display:flex;gap:6px;align-items:center}
+.lbl{position:absolute;left:-76px;top:50%;transform:translateY(-50%);font:600 11px system-ui,sans-serif;color:#cfcfd5;display:flex;gap:6px;align-items:center}
 .lbl i{font-style:normal;background:#3b5bab;color:#fff;border-radius:3px;padding:2px 5px}
 .trk.a .lbl i{background:#2f7d4a}
 .clip{position:absolute;top:0;bottom:0;border-radius:4px;overflow:hidden;border:1px solid rgb(255 255 255/.12)}
@@ -93,7 +97,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wave{position:absolute;inset:0;border-radius:4px;background:#1f6b48;display:flex;align-items:flex-end;gap:2px;padding:14px 4px 3px;overflow:hidden}
 .wave i{flex:1;background:#55d18e;border-radius:1px}
 .wave .name{position:absolute;left:6px;top:1px;font-size:9.5px;color:#d9f5e5}
-.beat{position:absolute;top:-4px;bottom:-4px;width:1px;background:rgb(175 204 82/.55)}
+.beat{position:absolute;top:-4px;bottom:-4px;width:1px;background:rgb(203 239 72/.55)}
 .ph{position:absolute;top:-10px;bottom:0;width:2px;background:#5ea1ff;left:0}
 .ph::before{content:"";position:absolute;left:-6px;top:0;width:14px;height:12px;background:#5ea1ff;clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
 @media(max-width:980px){.app-body{grid-template-columns:minmax(0,1fr)}.pane{display:none}}
@@ -101,19 +105,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* faixa da marca */
 .strip{background:var(--lime);color:var(--bg);padding-block:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 @media(max-width:600px){.strip .wrap{justify-content:flex-start;gap:8px 20px;font-size:15px}}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;font:700 17px "Inter Tight",sans-serif}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;font:700 17px Pliant,sans-serif}
 /* passos */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
 .step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
-.step .demo{position:relative;height:180px;border-radius:10px;background:#0e0c18;overflow:hidden;border:1px solid var(--line)}
-.step .n{font:800 15px "Inter Tight",sans-serif;color:var(--lime)}
+.step .demo{position:relative;height:180px;border-radius:10px;background:#141517;overflow:hidden;border:1px solid var(--line)}
+.step .n{font:700 15px Pliant,sans-serif;color:var(--lime)}
 .step p{color:var(--mute)}
 @media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
 /* demo 1: arquivos caindo na pasta */
 .files{position:absolute;inset:0}
 .files i{position:absolute;width:56px;height:40px;border-radius:5px;top:-50px;animation:fall 4.8s cubic-bezier(.3,.7,.3,1) infinite}
-.folder{position:absolute;left:50%;bottom:18px;width:150px;margin-left:-75px;height:70px;border-radius:8px;background:#2a2442;border:1px solid #3a3358}
-.folder::before{content:"";position:absolute;left:10px;top:-10px;width:56px;height:12px;border-radius:5px 5px 0 0;background:#2a2442}
+.folder{position:absolute;left:50%;bottom:18px;width:150px;margin-left:-75px;height:70px;border-radius:8px;background:var(--graf);border:1px solid #3d444c}
+.folder::before{content:"";position:absolute;left:10px;top:-10px;width:56px;height:12px;border-radius:5px 5px 0 0;background:var(--graf)}
 .folder span{position:absolute;inset:auto 0 10px;text-align:center;font-size:12px;color:var(--mute)}
 @keyframes fall{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:1}55%{transform:translateY(150px) rotate(4deg);opacity:1}70%,100%{transform:translateY(150px) scale(.4);opacity:0}}
 /* demo 2: cortes na batida */
@@ -122,11 +126,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bt .w i{flex:1;background:#55d18e;border-radius:1px;opacity:.8}
 .bt .cl{position:absolute;left:16px;right:16px;top:26px;height:48px;display:flex;gap:3px}
 .bt .cl i{height:100%;border-radius:4px;transform-origin:left;animation:grow 4.8s ease-out infinite}
-.bt .mk{position:absolute;top:18px;bottom:16px;width:1px;background:rgb(175 204 82/.6)}
+.bt .mk{position:absolute;top:18px;bottom:16px;width:1px;background:rgb(203 239 72/.6)}
 @keyframes grow{0%{transform:scaleX(0);opacity:0}25%,85%{transform:scaleX(1);opacity:1}100%{opacity:0}}
 /* demo 3: exportar */
 .ex{position:absolute;inset:0;display:grid;place-items:center}
-.card{width:78%;background:#1a1a1c;border:1px solid #2a2a2e;border-radius:10px;padding:14px}
+.card{font-family:system-ui,sans-serif;width:78%;background:#1a1a1c;border:1px solid #2a2a2e;border-radius:10px;padding:14px}
 .card .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
 .bar{height:8px;border-radius:4px;background:#2a2a2e;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);transform-origin:left;animation:fill 4.8s linear infinite}
@@ -185,14 +189,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* FAQ */
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start}
 details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font:700 18px "Inter Tight",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{cursor:pointer;font:600 18px Pliant,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
 details[open] summary::after{content:"−"}
 details p{margin-top:10px;color:var(--mute)}
 @media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:16px}}
 /* fim */
-.end{text-align:left;background:radial-gradient(120% 140% at 85% 100%,#1b2a0e 0,var(--bg) 60%)}
+.end{text-align:left;background:radial-gradient(120% 140% at 85% 100%,#2c3612 0,var(--bg) 60%)}
 .end .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding-block:28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
@@ -203,14 +207,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#070512"/><path d="M433 745 239 820V180l194 94v471Z" fill="#AFCC52"/><path d="M631 715 495 781V219l136 76v420Z" fill="#AFCC52"/><path d="M761 676l-68 57V267l68 65v344Z" fill="#AFCC52"/></symbol>
+  <symbol id="logo" viewBox="1527.16 209.65 317.51 82.09"><path fill="#fafbfc" d="M1627.544 269.268L1627.544 224.874L1657.182 224.874L1657.182 230.725L1634.349 230.725L1634.349 244.272L1655.529 244.272L1655.529 249.806L1634.349 249.806L1634.349 263.417L1657.818 263.417L1657.818 269.268Z"/><path fill="#fafbfc" d="M1671.123 263.892C1675.261 264.809 1682.964 264.31 1682.964 250.308C1662.913 250.308 1665.051 262.546 1671.123 263.892M1682.964 263.417C1682.667 264.477 1682.169 265.42 1681.469 266.247C1680.77 267.073 1679.953 267.763 1679.02 268.313C1678.088 268.866 1677.049 269.278 1675.904 269.553C1674.76 269.829 1673.593 269.968 1672.406 269.968C1670.921 269.968 1669.448 269.734 1667.986 269.268C1666.523 268.801 1665.208 268.112 1664.043 267.201C1662.876 266.29 1661.933 265.133 1661.213 263.734C1660.491 262.335 1660.131 260.682 1660.131 258.773C1660.131 246.908 1677.565 245.9 1682.964 245.533C1684.223 236.33 1670.621 237.171 1664.582 241.244L1664.582 235.71C1666.247 233.491 1690.58 227.826 1689.325 244.817C1688.54 255.445 1689.452 269.268 1689.452 269.268L1682.964 269.268Z"/><path fill="#fafbfc" d="M1698.951 243.064C1698.951 244.506 1699.417 245.555 1700.35 246.212C1701.284 246.871 1702.45 247.379 1703.849 247.739C1705.248 248.1 1706.752 248.449 1708.364 248.788C1709.975 249.128 1711.48 249.689 1712.88 250.473C1714.279 251.259 1715.444 252.393 1716.378 253.877C1717.31 255.361 1717.777 257.46 1717.777 260.173C1717.777 261.954 1717.396 263.48 1716.632 264.752C1715.869 266.025 1714.851 267.052 1713.58 267.837C1712.307 268.622 1710.845 269.205 1709.191 269.586C1707.537 269.968 1705.82 270.158 1704.04 270.158C1701.749 270.158 1699.524 269.882 1697.361 269.331C1695.198 268.781 1693.333 267.996 1691.764 266.978L1691.764 260.682C1692.4 261.107 1693.216 261.53 1694.212 261.954C1695.208 262.378 1696.28 262.749 1697.424 263.067C1698.569 263.384 1699.746 263.64 1700.954 263.83C1702.163 264.021 1703.339 264.116 1704.484 264.116C1706.35 264.116 1707.95 263.777 1709.286 263.099C1710.622 262.421 1711.29 261.233 1711.29 259.537C1711.29 258.138 1710.823 257.11 1709.89 256.453C1708.958 255.796 1707.781 255.276 1706.361 254.894C1704.94 254.513 1703.413 254.142 1701.781 253.781C1700.149 253.422 1698.643 252.838 1697.266 252.032C1695.887 251.226 1694.732 250.083 1693.799 248.597C1692.866 247.114 1692.421 245.057 1692.463 242.428C1692.463 240.775 1692.792 239.354 1693.449 238.167C1694.106 236.981 1694.986 236.005 1696.089 235.241C1697.191 234.478 1698.463 233.917 1699.905 233.555C1701.346 233.196 1702.852 233.016 1704.421 233.016C1706.498 233.016 1708.554 233.301 1710.591 233.874C1712.626 234.446 1714.41 234.921 1716.06 235.711L1716.06 241.885C1714.52 241.046 1713.017 240.425 1711.005 239.725C1708.989 239.026 1707.029 238.676 1705.12 238.676C1703.381 238.676 1701.919 239.015 1700.732 239.693C1699.544 240.372 1698.951 241.496 1698.951 243.064"/><path fill="#fafbfc" d="M1749.409 234.096L1749.409 270.094C1749.448 272.893 1749.092 275.426 1748.343 277.695C1747.593 279.963 1746.497 281.893 1745.056 283.483C1743.614 285.073 1741.867 286.302 1739.814 287.172C1737.761 288.04 1735.45 288.476 1732.884 288.476C1730.831 288.476 1728.925 288.231 1727.169 287.744C1725.411 287.256 1723.565 286.481 1721.631 285.422L1721.631 279.127C1723.328 280.27 1725.045 281.098 1726.784 281.606C1728.521 282.116 1730.435 282.348 1732.529 282.307C1739.715 282.307 1743.308 278.236 1743.308 270.094L1743.308 263.925C1742.163 266.046 1740.633 267.615 1738.718 268.632C1736.803 269.649 1734.681 270.136 1732.351 270.094C1730.653 270.052 1729.054 269.723 1727.554 269.109C1726.053 268.494 1724.75 267.583 1723.644 266.373C1722.538 265.165 1721.669 263.671 1721.039 261.89C1720.406 260.109 1720.091 258.033 1720.091 255.658L1720.091 234.096L1726.132 234.096L1726.132 255.339C1726.132 256.951 1726.348 258.371 1726.784 259.6C1727.218 260.831 1727.821 261.848 1728.59 262.653C1729.36 263.459 1730.268 264.063 1731.314 264.466C1732.361 264.869 1733.496 265.07 1734.721 265.07C1735.944 265.07 1737.079 264.869 1738.126 264.466C1739.172 264.063 1740.081 263.459 1740.851 262.653C1741.62 261.848 1742.222 260.831 1742.657 259.6C1743.091 258.371 1743.308 256.951 1743.308 255.339L1743.308 234.096Z"/><path fill="#fafbfc" d="M1785.103 253.351C1784.479 259.815 1781.345 264.915 1776.524 266.21C1769.434 268.107 1761.398 261.076 1758.564 250.506C1755.731 239.937 1759.178 229.83 1766.265 227.934C1772.245 226.326 1778.917 231.114 1782.547 239.012L1790.076 239.012C1788.48 230.212 1783.496 223.955 1771.226 223.955C1755.453 223.955 1751.73 234.294 1751.73 247.06C1751.73 259.827 1755.453 270.188 1771.226 270.188C1784.305 270.188 1789.104 263.065 1790.353 253.351Z"/><path fill="#fafbfc" d="M1821.94 234.096L1821.94 269.268L1815.839 269.268L1815.839 263.925C1814.693 266.046 1813.163 267.615 1811.248 268.632C1809.333 269.649 1807.21 270.136 1804.88 270.094C1803.182 270.052 1801.583 269.723 1800.082 269.109C1798.581 268.494 1797.278 267.583 1796.173 266.373C1795.066 265.165 1794.198 263.671 1793.567 261.89C1792.935 260.109 1792.619 258.033 1792.619 255.658L1792.619 234.096L1798.66 234.096L1798.66 255.339C1798.66 256.951 1798.877 258.371 1799.312 259.6C1799.747 260.831 1800.35 261.848 1801.119 262.653C1801.889 263.459 1802.797 264.063 1803.843 264.466C1804.89 264.869 1806.026 265.07 1807.25 265.07C1808.473 265.07 1809.609 264.869 1810.656 264.466C1811.702 264.063 1812.611 263.459 1813.381 262.653C1814.151 261.848 1814.752 260.831 1815.188 259.6C1815.621 258.371 1815.839 256.951 1815.839 255.339L1815.839 234.096Z"/><path fill="#fafbfc" d="M1834.461 256.54C1834.461 258.279 1834.461 264.53 1838.726 264.53L1844.669 264.53L1844.669 269.904L1839.096 269.904C1834.461 269.904 1829.087 269.005 1829.087 259.88L1829.087 238.969L1824.253 238.969L1824.253 234.096L1829.087 234.096L1829.087 226.846L1834.461 226.846L1834.461 234.096L1842.634 234.096L1842.634 238.969L1834.461 238.969Z"/><path fill="#cbef48" d="M1598.116 283.861L1548.594 290.821C1542.031 291.743 1535.963 287.171 1535.04 280.608L1528.08 231.085C1527.158 224.522 1531.731 218.454 1538.293 217.532L1587.816 210.572C1594.379 209.65 1600.447 214.222 1601.369 220.785L1608.329 270.308C1609.252 276.871 1604.679 282.939 1598.116 283.861"/><path fill="#2b3138" d="M1591.332 253.472L1561.099 253.472C1562.709 254.739 1564.161 256.192 1565.429 257.801L1565.429 256.479L1570.979 256.479L1570.979 273.824L1565.429 273.824C1565.429 262.584 1556.316 253.472 1545.076 253.472L1545.076 247.921L1575.309 247.921C1573.699 246.654 1572.247 245.201 1570.979 243.592C1567.506 239.184 1565.429 233.619 1565.429 227.569L1570.979 227.569C1570.979 238.809 1580.092 247.921 1591.332 247.921Z"/></symbol>
   <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></symbol>
   <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10 4.5v7H3v-6Zm0 13 7 1v-7H3v6Zm8 1.2 10 1.3v-8.5H11v7.2Zm0-15.4v7.2h10V3L11 4.3Z"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
 </svg>
 
 <nav><div class="wrap nav">
-  <a class="brand" href="#topo"><svg><use href="#logo"/></svg>Easy Cut</a>
+  <a class="brand" href="#topo" aria-label="EasyCut"><svg><use href="#logo"/></svg></a>
   <div class="links"><a href="#como">Como usar</a><a href="#recursos">Recursos</a><a href="#baixar">Baixar</a><a href="#faq">Perguntas</a></div>
   <a class="btn main" href="#baixar">Baixar grátis</a>
 </div></nav>
@@ -219,7 +223,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="hero-top">
     <div>
       <h1>Fotos e música viram <span class="hl">vídeo</span> em minutos.</h1>
-      <p class="lead">Arraste as pastas da viagem, escolha a música e o Easy Cut monta tudo na batida. Quando quiser ir além, ele tem linha do tempo, cor e recursos de quem edita no Premiere e no DaVinci.</p>
+      <p class="lead">Arraste as pastas da viagem, escolha a música e o EasyCut monta tudo na batida. Quando quiser ir além, ele tem linha do tempo, cor e recursos de quem edita no Premiere e no DaVinci.</p>
     </div>
     <div class="hero-dl">
       <div class="row" id="heroBtns"></div>
@@ -227,8 +231,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
   </div>
 
-  <div class="app" aria-label="Demonstração do Easy Cut montando um vídeo">
-    <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><b>Easy Cut</b><span>Arquivo</span><span>Editar</span><span class="tabs"><span class="on">Edição</span><span>Cor</span><span>Exportar</span></span><span class="exp">Exportar</span></div>
+  <div class="app" aria-label="Demonstração do EasyCut montando um vídeo">
+    <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><b>EasyCut</b><span>Arquivo</span><span>Editar</span><span class="tabs"><span class="on">Edição</span><span>Cor</span><span>Exportar</span></span><span class="exp">Exportar</span></div>
     <div class="app-body">
       <div class="pane"><h4>Projeto · Viagem</h4><div class="media" id="media"></div></div>
       <div class="monitor">
@@ -271,7 +275,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="feat rev">
     <div class="vis"><div class="music" id="music"></div></div>
     <div><h3 style="font-size:28px">A música termina no final de verdade</h3>
-      <p>O Easy Cut ouve a música, acha as batidas e emenda o começo com o final verdadeiro, no mesmo compasso. O vídeo acaba junto com o último acorde, sem fade cortado no meio.</p>
+      <p>O EasyCut ouve a música, acha as batidas e emenda o começo com o final verdadeiro, no mesmo compasso. O vídeo acaba junto com o último acorde, sem fade cortado no meio.</p>
       <ul><li>Final automático com emenda na batida</li><li>Encaixe dos cortes na batida: a cada 1, 2, 4 ou 8 tempos</li><li>Volume em dB e forma de onda nítida em qualquer zoom</li></ul>
     </div>
   </div>
@@ -303,7 +307,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </div></section>
 
 <footer><div class="wrap">
-  <a class="brand" href="#topo" style="font-size:16px"><svg style="width:24px;height:24px"><use href="#logo"/></svg>Easy Cut</a>
+  <a class="brand" href="#topo" aria-label="EasyCut"><svg style="height:28px"><use href="#logo"/></svg></a>
   <a href="https://github.com/alvaroMooold/easy-cut-releases/releases">Versões e novidades</a>
   <a href="https://alvaromooold.github.io/easy-cut-releases/app/">Versão online</a>
   <span style="margin-left:auto">Feito no Brasil · gratuito</span>
@@ -311,7 +315,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <script>
 {
-const VERSION = '0.4.0'
+const VERSION = '0.5.0'
 const REL = 'https://github.com/alvaroMooold/easy-cut-releases/releases'
 const file = (n) => `${REL}/download/v${VERSION}/${n}`
 document.querySelectorAll('.ver').forEach((e) => (e.textContent = VERSION))
@@ -451,7 +455,7 @@ const FAQ = [
   ['Preciso saber editar?', 'Não. Arraste as pastas, clique em Slideshow, escolha um estilo e uma música. O vídeo sai pronto, com movimento nas fotos, transições variadas e cortes na batida. Depois, se quiser, ajuste o que quiser na linha do tempo.'],
   ['Qual arquivo eu baixo?', 'Windows: o .exe. Mac: veja em  › Sobre este Mac. Se aparecer “Chip Apple M…”, baixe Apple Silicon; se aparecer “Processador Intel”, baixe Intel.'],
   ['Funciona com fotos do iPhone?', 'Sim. Fotos HEIC abrem direto, e vídeos MP4, MOV, M4V, WebM e MKV também. O som dos vídeos entra num clipe de áudio vinculado, como no Premiere.'],
-  ['Meu computador é simples. Vai rodar?', 'O Easy Cut foi pensado para isso: controla a memória, tem Modo leve e salva sozinho a cada 3 minutos. Se algo travar, ele se recupera e oferece a cópia de emergência na tela inicial.'],
+  ['Meu computador é simples. Vai rodar?', 'O EasyCut foi pensado para isso: controla a memória, tem Modo leve e salva sozinho a cada 3 minutos. Se algo travar, ele se recupera e oferece a cópia de emergência na tela inicial.'],
   ['Minhas fotos vão para a internet?', 'Não. Tudo fica no seu computador. A versão online também trabalha com a pasta local, pelo próprio navegador, sem enviar arquivos.'],
   ['Por que o Mac ou o Windows pedem confirmação?', 'Porque o app ainda não tem a assinatura paga da Apple e da Microsoft. É só confirmar na primeira vez, como explicado na seção Baixar.'],
   ['Como recebo as próximas versões?', 'No Windows ele baixa sozinho e mostra “Reiniciar para atualizar”. No Mac aparece um botão para baixar a versão nova. Os avisos chegam pelo sino do app.']

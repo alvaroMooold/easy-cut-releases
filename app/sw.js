@@ -1,4 +1,4 @@
-// Service worker da versão online. Existe para o Chrome/Edge oferecerem "Instalar Easy Cut"
+// Service worker da versão online. Existe para o Chrome/Edge oferecerem "Instalar EasyCut"
 // (atalho no computador, abre em janela própria) e para o app abrir mesmo sem internet.
 // Estratégia: rede primeiro (sempre a versão mais nova publicada); sem rede, usa a cópia guardada.
 const CACHE = 'easycut-app-v1'
