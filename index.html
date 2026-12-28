@@ -420,7 +420,7 @@ dialog.dl.sent .dl-done{display:block}
 
 <script>
 {
-const VERSION = '0.7.0'
+const VERSION = '0.7.1'
 const REL = 'https://github.com/alvaroMooold/easy-cut-releases/releases'
 const file = (n) => `${REL}/download/v${VERSION}/${n}`
 document.querySelectorAll('.ver').forEach((e) => (e.textContent = VERSION))
@@ -669,6 +669,8 @@ const FAQ = [
   ['Qual arquivo eu baixo?', 'Windows: o .exe. Mac: veja no menu Apple › Sobre este Mac. Se aparecer “Chip Apple M…”, baixe Apple Silicon; se aparecer “Processador Intel”, baixe Intel.'],
   ['Funciona com fotos do iPhone?', 'Sim. Fotos HEIC abrem direto, e vídeos MP4, MOV, M4V, WebM e MKV também. O som dos vídeos entra num clipe de áudio vinculado, como no Premiere.'],
   ['Meu computador é simples. Vai rodar?', 'O Evenflow foi pensado para isso: controla a memória, tem Modo leve e salva sozinho a cada 3 minutos. Se algo travar, ele se recupera e oferece a cópia de emergência na tela inicial.'],
+  ['Mudei as fotos de pasta. Perco o projeto?', 'Não. Ao abrir, o Evenflow mostra a lista do que falta ao lado das suas pastas, com miniaturas, e aponta os arquivos certos. Um clique vincula todos.'],
+  ['Tenho projetos do EasyCut. Eles abrem?', 'Sim. O EasyCut agora se chama Evenflow. Ao abrir um projeto .easycut, o app cria a versão .evenflow na mesma pasta e mantém o arquivo antigo.'],
   ['Minhas fotos vão para a internet?', 'Não. Tudo fica no seu computador. A versão online também trabalha com a pasta local, pelo próprio navegador, sem enviar arquivos.'],
   ['Por que o Mac ou o Windows pedem confirmação?', 'Porque o app ainda não tem a assinatura paga da Apple e da Microsoft. É só confirmar na primeira vez, como explicado na seção Baixar.'],
   ['Como recebo as próximas versões?', 'No Windows ele baixa sozinho e mostra “Reiniciar para atualizar”. No Mac aparece um botão para baixar a versão nova. Os avisos chegam pelo sino do app.']
