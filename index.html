@@ -13,6 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+// Entrada em blur: só vale com o script funcionando e sem "reduzir movimento". Se algo falhar, o texto aparece igual.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js')
+  setTimeout(() => window.revealReady || document.documentElement.classList.remove('js'), 4000)
+}
+</script>
 <style>
 @font-face{font-family:Pliant;src:url(fonts/Pliant-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Pliant;src:url(fonts/Pliant-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -22,11 +29,14 @@
    IDEA a página é o próprio editor: monitor + linha do tempo rodando, cortes na batida
    PICTURE mock do Evenflow em loop (fotos desenhadas, transições variadas, agulha, forma de onda)
    COLOUR Carvão #1A1B1D de fundo, Nuvem #FAFBFC de texto, Lima #CBEF48 como destaque, azul do app nos detalhes
-   TYPE Pliant Bold (títulos) + Pliant (texto), JetBrains Mono só no timecode; o mock do app usa a fonte do sistema
-   LAYOUT laptop: título e downloads em cima, editor em largura total embaixo; celular: título, editor, botões */
-:root{color-scheme:dark;--bg:#1a1b1d;--bg2:#232529;--bg3:#33373d;--ink:#fafbfc;--mute:#bcc2c7;--dim:#959da3;--lime:#cbef48;--lime2:#daf57a;--graf:#2b3138;--blue:#3b82f6;--line:rgb(255 255 255/.09)}
+   TYPE Larken Regular (títulos) + Pliant (texto), JetBrains Mono só no timecode; o mock do app usa a fonte do sistema
+   LAYOUT laptop: título e downloads em cima, editor em largura total embaixo; celular: título, editor, botões
+   MOTION padrão Mooold: texto entra em blur + fade (título palavra por palavra), topbar de vidro, luz que segue o mouse,
+   e a demonstração responde ao clique (agulha, fotos, tocar e pausar, rodas de cor) */
+:root{color-scheme:dark;--bg:#1a1b1d;--bg2:#232529;--bg3:#33373d;--ink:#fafbfc;--mute:#bcc2c7;--dim:#959da3;--lime:#cbef48;--lime2:#daf57a;--graf:#2b3138;--blue:#3b82f6;--line:rgb(255 255 255/.09);--ease:cubic-bezier(.22,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto}
+html{scroll-behavior:auto;scrollbar-color:#3d4248 var(--bg)}
+h1,h2{text-wrap:balance}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pliant,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1,h2,h3{font-family:Pliant,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
@@ -40,23 +50,48 @@ p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg2);transition:background .15s,transform .15s,border-color .15s}
-.btn:hover{border-color:rgb(255 255 255/.22);transform:translateY(-1px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--bg2);position:relative;overflow:hidden;cursor:pointer;transition:background .25s,transform .35s var(--ease),border-color .25s,box-shadow .35s var(--ease)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.28) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.btn{font-family:inherit;font-size:inherit;color:inherit}
+.btn.main{color:var(--bg)}
+.btn svg{transition:transform .35s var(--ease)}
+@media(hover:hover){
+.btn:hover{border-color:rgb(255 255 255/.26);transform:translateY(-2px);box-shadow:0 14px 30px -16px rgb(0 0 0/.8)}
+.btn:hover::after{transform:translateX(110%);transition:transform .8s var(--ease)}
+.btn:hover svg{transform:translateY(-2px)}
+.btn.main:hover{background:var(--lime2);box-shadow:0 16px 36px -16px rgb(203 239 72/.55)}
+}
+.btn:active{transform:scale(.96);transition-duration:.08s}
 .btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .btn.main{background:var(--lime);color:var(--bg);border-color:var(--lime)}
-.btn.main:hover{background:var(--lime2)}
 .btn small{font-weight:500;opacity:.75}
+/* entrada dos textos e blocos */
+.js .rv{opacity:0;filter:blur(12px);transform:translateY(18px);transition:opacity .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.js .rv.in{opacity:1;filter:none;transform:none}
+.w{display:inline-block}
+.js .words .w{opacity:0;filter:blur(14px);transform:translateY(.25em);transition:opacity .9s var(--ease) var(--d,0ms),filter .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
+.js .words.in .w{opacity:1;filter:none;transform:none}
+.js :is(h1,h2):not(.words){opacity:0}
+/* luz que segue o mouse nos cartões */
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgb(203 239 72/.13),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+@media(hover:hover){.glow:hover::before{opacity:1}}
 .btn svg{width:20px;height:20px;flex:none}
 /* navegação */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgb(26 27 29/.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:20;margin-top:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));pointer-events:none}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
-.nav{display:flex;align-items:center;gap:24px;height:64px}
+.nav{pointer-events:auto;display:flex;align-items:center;gap:24px;height:58px;padding:0 9px 0 16px;border-radius:999px;background:rgb(35 37 41/.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 0 0 1px var(--line),0 14px 40px -20px rgb(0 0 0/.8)}
+.brand svg{transition:transform .5s var(--ease)}
+@media(hover:hover){.brand:hover svg{transform:scale(1.04)}}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand svg{height:34px;width:auto;aspect-ratio:317.51/82.09}
-.nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mute)}
-.nav .links a{text-decoration:none}
-.nav .links a:hover{color:var(--ink)}
-.nav .btn{min-height:38px;padding:0 14px;font-size:14px}
+.nav .links{position:relative;display:flex;gap:2px;margin-left:auto;font-size:15px;color:var(--mute)}
+.nav .links a{position:relative;text-decoration:none;padding:6px 13px;border-radius:999px;transition:color .25s}
+.nav .links a:hover,.nav .links a.on{color:var(--ink)}
+.nav .links a:active{color:var(--lime)}
+.nav .links a:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.nav .links .ind{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:rgb(255 255 255/.08);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s}
+.nav .btn{min-height:40px;padding:0 18px;font-size:14px;border-radius:999px}
 @media(max-width:760px){.nav .links{display:none}.nav .btn{margin-left:auto}}
 /* topo */
 .hero{padding-bottom:0}
@@ -79,7 +114,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pane{background:#1a1a1c;padding:12px;font-size:12px;color:#9a9aa3}
 .pane h4{margin:0 0 10px;font:600 12px system-ui,sans-serif;color:#e8e8ea}
 .media{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.media i{aspect-ratio:16/10;border-radius:4px;display:block}
+.media button{aspect-ratio:16/10;border-radius:4px;display:block;border:0;padding:0;cursor:pointer;outline:2px solid transparent;outline-offset:1px;transition:transform .3s var(--ease),outline-color .2s}
+.media button.on,.media button:focus-visible{outline-color:var(--lime)}
+.media button:active{transform:scale(.94)}
+@media(hover:hover){.media button:hover{transform:scale(1.05)}}
+.play{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:0;background:#2a2a2e;color:#fff;cursor:pointer;transition:background .2s,transform .3s var(--ease)}
+.play svg{width:14px;height:14px;display:block}
+.play:hover{background:#3a3a3f}.play:active{transform:scale(.88)}
+.play:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.screen{cursor:pointer}
 .prop{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #232326}
 .prop b{background:#0f1012;border:1px solid #2a2a2e;border-radius:4px;padding:1px 7px;color:#fff;font-weight:600;min-width:42px;text-align:center}
 .monitor{background:#1a1a1c;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -88,7 +131,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .screen .shot svg{width:100%;height:100%;display:block}
 .tc{font:500 15px "JetBrains Mono",monospace;color:#5ea1ff}
 .timeline{background:#1a1a1c;border-top:1px solid #000;padding:10px 0 14px;position:relative;overflow:hidden}
-.tracks{position:relative;margin-left:86px;margin-right:14px}
+.tracks{position:relative;margin-left:86px;margin-right:14px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.clip{transition:filter .25s,border-color .25s}
+.clip.on{border-color:var(--lime)}
+@media(hover:hover){.clip:hover{filter:brightness(1.18)}}
 .trk{position:relative;height:46px;margin-bottom:6px}
 .trk.a{height:42px}
 .lbl{position:absolute;left:-76px;top:50%;transform:translateY(-50%);font:600 11px system-ui,sans-serif;color:#cfcfd5;display:flex;gap:6px;align-items:center}
@@ -108,11 +154,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media(max-width:600px){.app-bar .tabs,.app-bar b{display:none}.tracks{margin-left:58px}.lbl{left:-50px}.lbl span{display:none}}
 /* faixa da marca */
 .strip{background:var(--lime);color:var(--bg);padding-block:22px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-@media(max-width:600px){.strip .wrap{justify-content:flex-start;gap:8px 20px;font-size:15px}}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;font:700 17px Pliant,sans-serif}
+@media(max-width:600px){.strip .wrap{justify-content:flex-start;gap:8px 20px;font-size:15px}}
 /* passos */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
-.step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
+@media(hover:hover){.step:hover,.os:hover{transform:translateY(-5px);border-color:rgb(203 239 72/.45);box-shadow:0 30px 60px -34px rgb(0 0 0/.9)}}
 .step .demo{position:relative;height:180px;border-radius:10px;background:#141517;overflow:hidden;border:1px solid var(--line)}
 .step .n{font:700 15px Pliant,sans-serif;color:var(--lime)}
 .step p{color:var(--mute)}
@@ -153,19 +200,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wheels{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px;background:#1a1a1c;border-top:1px solid #000}
 .wh{aspect-ratio:1;border-radius:50%;background:conic-gradient(from 193deg,#e84a5f,#e8b84a,#7fd36a,#4ad3c7,#4a7fe8,#b04ae8,#e84a5f);position:relative;box-shadow:0 0 0 3px #111}
 .wh::after{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,#2a2b2e,#1d1e20 70%)}
-.wh i{position:absolute;z-index:1;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;border:2px solid #111;left:50%;top:50%;animation:puck 6s ease-in-out infinite}
-.wh:nth-child(2) i{animation-delay:-1.5s}.wh:nth-child(3) i{animation-delay:-3s}.wh:nth-child(4) i{animation-delay:-4.5s}
-@keyframes puck{0%,100%{transform:translate(0,0)}30%{transform:translate(12px,-8px)}60%{transform:translate(-6px,10px)}}
+.wh{cursor:grab;touch-action:none;transition:transform .4s var(--ease)}
+.wh:active{cursor:grabbing}
+@media(hover:hover){.wh:hover{transform:scale(1.04)}}
+.wh i{position:absolute;z-index:1;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;border:2px solid #111;left:50%;top:50%}
 .grade{position:absolute;inset:0 0 auto;height:66%}
 .grade svg{width:100%;height:100%;display:block}
-.grade .warm{position:absolute;inset:0;background:linear-gradient(180deg,rgb(255 150 60/.35),rgb(255 90 40/.15));mix-blend-mode:soft-light;animation:warm 6s ease-in-out infinite}
-@keyframes warm{0%,100%{opacity:0}50%{opacity:1}}
-.split{position:absolute;inset:0 0 auto;height:66%;width:2px;left:50%;background:#fff;animation:sweep 6s ease-in-out infinite}
-@keyframes sweep{0%,100%{left:20%}50%{left:80%}}
+.grade{cursor:ew-resize;touch-action:pan-y}
+.grade .warm{position:absolute;inset:0;background:var(--tint,rgb(255 120 50/.42));mix-blend-mode:soft-light;clip-path:inset(0 0 0 var(--s,50%))}
+.grade .warm.b{mix-blend-mode:color;opacity:.45}
+.split{position:absolute;inset:0 0 auto;height:66%;width:2px;left:var(--s,50%);background:#fff;pointer-events:none}
+.split::after{content:"";position:absolute;left:-10px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgb(0 0 0/.5)}
+.hint{position:absolute;left:12px;top:12px;font-size:13px;line-height:1;padding:8px 12px;border-radius:999px;background:rgb(26 27 29/.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .4s}
+.touched .hint{opacity:0}
 /* música */
 .music{position:absolute;inset:0;padding:22px}
 .music .row{position:absolute;left:22px;right:22px;height:64px;display:flex;align-items:center;gap:2px;border-radius:6px;background:#1f6b48;padding:0 4px;overflow:hidden}
 .music .row i{flex:1;background:#55d18e;border-radius:1px}
+.wave i,.bt .w i,.music .row i{transition:background .5s,transform .5s var(--ease)}
+.wave i.hot,.bt .w i.hot,.music .row i.hot{background:var(--lime);transform:scaleY(1.18);transition-duration:.08s}
+.vis:has(.music){aspect-ratio:auto;height:244px}
 .music .r1{top:32px}.music .r2{top:122px}
 .music .cut{position:absolute;top:24px;height:162px;width:2px;background:var(--lime)}
 .music .tag{position:absolute;font-size:12px;color:var(--lime);background:var(--bg);border:1px solid var(--lime);border-radius:5px;padding:2px 8px}
@@ -174,6 +228,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* grade de recursos menores */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:56px}
 .grid div{background:var(--bg);padding:24px}
+.grid h3{transition:color .25s,transform .4s var(--ease)}
+@media(hover:hover){.grid div:hover h3{color:var(--lime);transform:translateX(4px)}}
 .grid h3{font-size:18px;margin-bottom:8px}
 .grid p{color:var(--mute);font-size:15px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -181,7 +237,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* baixar */
 .dl{background:var(--bg2);border-block:1px solid var(--line)}
 .dlg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.os{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.os{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease),border-color .3s,box-shadow .5s var(--ease)}
 .os.me{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
 .os .ic{width:40px;height:40px;color:var(--ink)}
 .os p{color:var(--mute);font-size:15px;flex:1}
@@ -194,9 +250,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font:600 18px Pliant,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary{transition:color .25s}
+summary:hover{color:var(--lime)}
+summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:4px}
+details{overflow:clip}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
-details[open] summary::after{content:"−"}
+summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1;transition:transform .45s var(--ease)}
+details.op summary::after{transform:rotate(135deg)}
 details p{margin-top:10px;color:var(--mute)}
 @media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:16px}}
 /* fim */
@@ -208,6 +268,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Confirmação de download */
 dialog.dl{width:min(520px,calc(100vw - 32px));padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px -20px rgb(0 0 0/.7)}
+dialog.dl[open]{animation:dlIn .5s var(--ease)}
+dialog.dl[open]::backdrop{animation:bdIn .3s}
+@keyframes dlIn{from{opacity:0;filter:blur(12px);transform:translateY(18px) scale(.98)}}
+@keyframes bdIn{from{opacity:0}}
+.dl-pick button{transition:border-color .2s,background .2s,transform .3s var(--ease)}
+.dl-pick button:hover{border-color:rgb(255 255 255/.3)}
+.dl-pick button:active{transform:scale(.97)}
 dialog.dl::backdrop{background:rgb(10 11 12/.72);backdrop-filter:blur(4px)}
 .dl-in{padding:26px 26px 22px}
 .dl-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
@@ -239,7 +306,7 @@ dialog.dl.sent .dl-done{display:block}
 
 <nav><div class="wrap nav">
   <a class="brand" href="#topo" aria-label="Evenflow"><svg><use href="#logo"/></svg></a>
-  <div class="links"><a href="#como">Como usar</a><a href="#recursos">Recursos</a><a href="#baixar">Baixar</a><a href="#faq">Perguntas</a></div>
+  <div class="links"><span class="ind" aria-hidden="true"></span><a href="#como">Como usar</a><a href="#recursos">Recursos</a><a href="#baixar">Baixar</a><a href="#faq">Perguntas</a></div>
   <a class="btn main" href="#baixar">Baixar grátis</a>
 </div></nav>
 
@@ -261,7 +328,7 @@ dialog.dl.sent .dl-done{display:block}
       <div class="pane"><h4>Projeto · Viagem</h4><div class="media" id="media"></div></div>
       <div class="monitor">
         <div class="screen" id="screen"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span class="tc" id="tc">00:00:00:00</span><span style="font-size:12px;color:#9a9aa3" id="trName">Dissolver</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="tc" id="tc">00:00:00:00</span><button class="play" type="button" id="play" aria-label="Pausar"></button><span style="font-size:12px;color:#9a9aa3" id="trName">Dissolver</span></div>
       </div>
       <div class="pane"><h4>Propriedades</h4>
         <div class="prop">FlowMove <b id="kbType">Aproximar</b></div>
@@ -288,9 +355,9 @@ dialog.dl.sent .dl-done{display:block}
 </div></section>
 
 <section class="band" id="recursos" style="padding-top:0"><div class="wrap">
-  <h2>Simples por fora. Profissional quando você quiser.</h2>
+  <h2>Simples por fora.<br>Profissional quando você&nbsp;quiser.</h2>
   <div class="feat">
-    <div class="vis"><div class="grade"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" id="gradeScene"></svg><div class="warm"></div></div><div class="split"></div><div class="wheels"><div class="wh"><i></i></div><div class="wh"><i></i></div><div class="wh"><i></i></div><div class="wh"><i></i></div></div></div>
+    <div class="vis" id="colorDemo"><div class="grade"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" id="gradeScene"></svg><div class="warm"></div><div class="warm b"></div></div><div class="split"></div><span class="hint">Arraste as rodas e a linha</span><div class="wheels"><div class="wh"><i></i></div><div class="wh"><i></i></div><div class="wh"><i></i></div><div class="wh"><i></i></div></div></div>
     <div><h3 style="font-size:28px">Cor Simples e Cor Avançada</h3>
       <p>Comece pelas réguas do jeito do Lightroom. Quando precisar, abra as rodas, curvas e nós do jeito do DaVinci, com números inteiros e menos sensibilidade.</p>
       <ul><li>Rodas, Rodas HDR, Rodas Log, Curvas com qualificador e Cor por faixa</li><li>Color Space Transform: iPhone, Samsung, Sony e ARRI para EasyColor</li><li>Escopos de forma de onda e vetorscópio em sincronia com a imagem</li></ul>
@@ -364,7 +431,7 @@ const isWin = /Windows/.test(ua)
 // ---------- downloads (separados por sistema) ----------
 const OS = [
   { id: 'arm', icon: 'apple', name: 'Mac com Apple Silicon', note: 'M1, M2, M3 e M4. Macs de 2020 em diante.', file: `Evenflow-${VERSION}-mac-arm64.dmg`, mac: true },
-  { id: 'intel', icon: 'apple', name: 'Mac com Intel', note: 'Macs mais antigos. Veja em  › Sobre este Mac.', file: `Evenflow-${VERSION}-mac-x64.dmg`, mac: true },
+  { id: 'intel', icon: 'apple', name: 'Mac com Intel', note: 'Macs mais antigos. Veja no menu Apple › Sobre este Mac.', file: `Evenflow-${VERSION}-mac-x64.dmg`, mac: true },
   { id: 'win', icon: 'win', name: 'Windows 10 e 11', note: '64 bits. Atualiza sozinho quando sai versão nova.', file: `Evenflow-Setup-${VERSION}.exe`, win: true },
   { id: 'web', icon: 'globe', name: 'Sem instalar', note: 'No Chrome ou no Edge. Dá para instalar como app pelo navegador.', href: 'https://alvaromooold.github.io/easy-cut-releases/app/', label: 'Abrir versão online' }
 ]
@@ -468,7 +535,7 @@ function scene(s, id) {
   return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${g})"/>${body}</svg>`
 }
 const thumbs = SCENES.map((s, i) => 'data:image/svg+xml,' + encodeURIComponent(scene(s, i + 50).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')))
-document.getElementById('media').innerHTML = thumbs.map((t) => `<i style="background:url('${t}') center/cover"></i>`).join('')
+document.getElementById('media').innerHTML = thumbs.map((t, i) => `<button type="button" data-i="${i}" aria-label="Ver ${SCENES[i].name}" style="background:url('${t}') center/cover"></button>`).join('')
 document.getElementById('gradeScene').innerHTML = scene(SCENES[0], 90).replace(/^<svg[^>]*>|<\/svg>$/g, '')
 
 // ---------- monitor e linha do tempo em loop ----------
@@ -489,7 +556,7 @@ const tc = document.getElementById('tc')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 let cur = -1
 let layers = []
-function show(i) {
+function show(i, cutTo) {
   const el = document.createElement('div')
   el.className = 'shot'
   el.innerHTML = scene(SCENES[i], i)
@@ -498,7 +565,7 @@ function show(i) {
   if (!reduce) el.firstChild.animate([{ transform: `scale(${sc[0]}) translateX(${tx[0]}%)` }, { transform: `scale(${sc[1]}) translateX(${tx[1]}%)` }], { duration: (DUR + .8) * 1000, fill: 'forwards' })
   const [name, kind] = TR[(i + N - 1) % TR.length]
   const K = { fade: [{ opacity: 0 }, { opacity: 1 }], push: [{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], up: [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], wipe: [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], iris: [{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)' }], zoom: [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, transform: 'scale(1)' }] }
-  if (cur >= 0 && !reduce) {
+  if (cur >= 0 && !reduce && !cutTo) {
     el.animate(K[kind], { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)' })
     const prev = layers[layers.length - 1]
     if (kind === 'push') prev.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-100%)' }], { duration: 600, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' })
@@ -511,18 +578,74 @@ function show(i) {
   document.getElementById('trProp').textContent = name
   document.getElementById('kbType').textContent = KB[i][0]
   cur = i
+  document.querySelectorAll('#media button').forEach((b, k) => b.classList.toggle('on', k === i))
+  tracks.querySelectorAll('.clip').forEach((c, k) => c.classList.toggle('on', k === i))
 }
-const t0 = performance.now()
-function tick(now) {
-  const t = ((now - t0) / 1000) % (DUR * N)
-  const i = Math.floor(t / DUR)
-  if (i !== cur) show(i)
-  ph.style.left = `${(t / (DUR * N)) * 100}%`
+const TOTAL = DUR * N
+let t0 = performance.now()
+let held = reduce ? 0 : null // parado neste tempo; null = tocando
+let wasPlaying = false
+function draw(t, cutTo) {
+  const i = Math.min(N - 1, Math.floor(t / DUR))
+  if (i !== cur) show(i, cutTo)
+  ph.style.left = `${(t / TOTAL) * 100}%`
   const f = Math.floor(t * 30)
   tc.textContent = `00:00:${String(Math.floor(f / 30)).padStart(2, '0')}:${String(f % 30).padStart(2, '0')}`
-  if (!reduce) requestAnimationFrame(tick)
 }
-reduce ? show(0) : requestAnimationFrame(tick)
+function tick(now) {
+  if (held === null) draw((((now - t0) / 1000) % TOTAL + TOTAL) % TOTAL)
+  requestAnimationFrame(tick)
+}
+const playBtn = document.getElementById('play')
+const now = () => held ?? (((performance.now() - t0) / 1000) % TOTAL + TOTAL) % TOTAL
+function setPlaying(on) {
+  if (on && held !== null) {
+    t0 = performance.now() - held * 1000
+    held = null
+  } else if (!on) held = now()
+  screenEl.getAnimations({ subtree: true }).forEach((x) => (on ? x.playState === 'paused' && x.play() : x.playState === 'running' && x.effect.target.tagName === 'svg' && x.pause()))
+  playBtn.innerHTML = on ? '<svg viewBox="0 0 14 14"><path fill="currentColor" d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg>' : '<svg viewBox="0 0 14 14"><path fill="currentColor" d="M3 1.2 12.4 7 3 12.8z"/></svg>'
+  playBtn.setAttribute('aria-label', on ? 'Pausar' : 'Tocar')
+}
+function seek(t) {
+  t = Math.max(0, Math.min(TOTAL - 0.01, t))
+  if (held === null) t0 = performance.now() - t * 1000
+  else held = t
+  draw(t, held !== null) // parado: troca direto, sem congelar no meio da transição
+  if (held !== null) screenEl.getAnimations({ subtree: true }).forEach((x) => x.playState === 'running' && x.pause())
+}
+playBtn.addEventListener('click', () => !reduce && setPlaying(held !== null))
+screenEl.addEventListener('click', () => !reduce && setPlaying(held !== null))
+document.getElementById('media').addEventListener('click', (e) => {
+  const b = e.target.closest('button')
+  if (b) seek(+b.dataset.i * DUR + 0.02)
+})
+// Arrastar a agulha: pausa enquanto arrasta e volta a tocar ao soltar.
+const at = (e) => {
+  const r = tracks.getBoundingClientRect()
+  return ((e.clientX - r.left) / r.width) * TOTAL
+}
+let scrub = false
+tracks.addEventListener('pointerdown', (e) => {
+  if (e.button) return
+  scrub = true
+  wasPlaying = held === null
+  tracks.setPointerCapture(e.pointerId)
+  if (wasPlaying) setPlaying(false)
+  seek(at(e))
+})
+tracks.addEventListener('pointermove', (e) => scrub && seek(at(e)))
+const drop = () => {
+  if (scrub && wasPlaying) setPlaying(true)
+  scrub = false
+}
+tracks.addEventListener('pointerup', drop)
+tracks.addEventListener('pointercancel', drop)
+setPlaying(!reduce)
+if (reduce) {
+  playBtn.hidden = true
+  draw(0)
+} else requestAnimationFrame(tick)
 
 // ---------- demos dos passos ----------
 document.getElementById('files').innerHTML = thumbs.concat(thumbs).slice(0, 8).map((t, i) => `<i style="left:${8 + (i * 11) % 80}%;background:url('${t}') center/cover;animation-delay:${i * .55}s"></i>`).join('')
@@ -543,14 +666,213 @@ document.getElementById('music').innerHTML =
 const FAQ = [
   ['É gratuito mesmo?', 'Sim. Sem assinatura, sem cadastro e sem marca d’água no vídeo exportado.'],
   ['Preciso saber editar?', 'Não. Arraste as pastas, clique em FlowMode, escolha um estilo e uma música. O vídeo sai pronto, com movimento nas fotos, transições variadas e cortes na batida. Depois, se quiser, ajuste o que quiser na linha do tempo.'],
-  ['Qual arquivo eu baixo?', 'Windows: o .exe. Mac: veja em  › Sobre este Mac. Se aparecer “Chip Apple M…”, baixe Apple Silicon; se aparecer “Processador Intel”, baixe Intel.'],
+  ['Qual arquivo eu baixo?', 'Windows: o .exe. Mac: veja no menu Apple › Sobre este Mac. Se aparecer “Chip Apple M…”, baixe Apple Silicon; se aparecer “Processador Intel”, baixe Intel.'],
   ['Funciona com fotos do iPhone?', 'Sim. Fotos HEIC abrem direto, e vídeos MP4, MOV, M4V, WebM e MKV também. O som dos vídeos entra num clipe de áudio vinculado, como no Premiere.'],
   ['Meu computador é simples. Vai rodar?', 'O Evenflow foi pensado para isso: controla a memória, tem Modo leve e salva sozinho a cada 3 minutos. Se algo travar, ele se recupera e oferece a cópia de emergência na tela inicial.'],
   ['Minhas fotos vão para a internet?', 'Não. Tudo fica no seu computador. A versão online também trabalha com a pasta local, pelo próprio navegador, sem enviar arquivos.'],
   ['Por que o Mac ou o Windows pedem confirmação?', 'Porque o app ainda não tem a assinatura paga da Apple e da Microsoft. É só confirmar na primeira vez, como explicado na seção Baixar.'],
   ['Como recebo as próximas versões?', 'No Windows ele baixa sozinho e mostra “Reiniciar para atualizar”. No Mac aparece um botão para baixar a versão nova. Os avisos chegam pelo sino do app.']
 ]
-document.getElementById('faqList').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')
+document.getElementById('faqList').innerHTML = FAQ.map(([q, a], i) => `<details ${i === 0 ? 'open class="op"' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')
+
+// Abre e fecha com altura animada, uma pergunta por vez.
+const faqs = [...document.querySelectorAll('#faqList details')]
+function fold(d, open) {
+  if (d.classList.contains('op') === open) return
+  const from = d.offsetHeight
+  d.classList.toggle('op', open)
+  d.fold?.cancel()
+  if (reduce) return void (d.open = open)
+  d.open = true
+  const st = getComputedStyle(d)
+  const shut = d.querySelector('summary').offsetHeight + parseFloat(st.paddingTop) + parseFloat(st.paddingBottom) + parseFloat(st.borderBottomWidth)
+  const to = open ? d.offsetHeight : shut
+  const ease = 'cubic-bezier(.22,.8,.2,1)'
+  d.fold = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 450, easing: ease })
+  d.querySelector('p').animate(open ? [{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }] : [{ opacity: 1 }, { opacity: 0 }], { duration: open ? 500 : 250, easing: ease, fill: open ? 'none' : 'forwards' }).onfinish = (e) => !open && setTimeout(() => e.target.cancel(), 250)
+  d.fold.onfinish = () => (d.open = open)
+}
+faqs.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => {
+  e.preventDefault()
+  const open = !d.classList.contains('op')
+  faqs.forEach((o) => fold(o, o === d && open))
+}))
+
+// ---------- cor: arrastar a linha e as rodas ----------
+const demo = document.getElementById('colorDemo')
+const wheels = [...demo.querySelectorAll('.wh')]
+const pucks = wheels.map(() => [0, 0])
+function tint() {
+  // Soma dos quatro pontos. O vermelho da roda fica em 193°, como no desenho dela.
+  const x = pucks.reduce((n, p) => n + p[0], 0)
+  const y = pucks.reduce((n, p) => n + p[1], 0)
+  const hue = (Math.atan2(x, -y) * 180) / Math.PI - 193
+  demo.style.setProperty('--tint', `hsl(${Math.round(hue)} 95% 55% / ${Math.min(0.85, Math.hypot(x, y) * 1.1).toFixed(2)})`)
+}
+function puck(i, x, y) {
+  const d = Math.hypot(x, y)
+  if (d > 0.8) [x, y] = [(x / d) * 0.8, (y / d) * 0.8]
+  pucks[i] = [x, y]
+  wheels[i].firstElementChild.style.transform = `translate(${(x * wheels[i].offsetWidth) / 2}px,${(y * wheels[i].offsetWidth) / 2}px)`
+}
+let held2 = false // depois do primeiro toque, a demonstração é de quem está mexendo
+let near = false
+const touch = () => {
+  held2 = true
+  demo.classList.add('touched')
+}
+wheels.forEach((w, i) => {
+  let down = false
+  const move = (e) => {
+    const r = w.getBoundingClientRect()
+    puck(i, ((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1)
+    tint()
+  }
+  w.addEventListener('pointerdown', (e) => {
+    touch()
+    down = true
+    w.setPointerCapture(e.pointerId)
+    move(e)
+  })
+  w.addEventListener('pointermove', (e) => down && move(e))
+  for (const k of ['pointerup', 'pointercancel']) w.addEventListener(k, () => (down = false))
+  w.addEventListener('dblclick', () => {
+    puck(i, 0, 0)
+    tint()
+  })
+})
+const gradeEl = demo.querySelector('.grade')
+const slide = (e) => {
+  const r = gradeEl.getBoundingClientRect()
+  demo.style.setProperty('--s', Math.max(2, Math.min(98, ((e.clientX - r.left) / r.width) * 100)) + '%')
+}
+gradeEl.addEventListener('pointerdown', (e) => {
+  touch()
+  gradeEl.setPointerCapture(e.pointerId)
+  slide(e)
+})
+gradeEl.addEventListener('pointermove', (e) => (e.pointerType === 'mouse' || gradeEl.hasPointerCapture(e.pointerId)) && (touch(), slide(e)))
+const idle = (t) => {
+  if (held2) return
+  if (near) {
+    const k = t / 1000
+    demo.style.setProperty('--s', 50 + Math.sin(k * 0.9) * 28 + '%')
+    wheels.forEach((_, i) => puck(i, Math.sin(k * 0.7 + i) * 0.22 + 0.1, Math.cos(k * 0.5 + i * 1.4) * 0.2 + 0.12))
+    tint()
+  }
+  requestAnimationFrame(idle)
+}
+puck(0, 0.12, 0.4)
+tint()
+if (!reduce) requestAnimationFrame(idle)
+
+// ---------- luz nos cartões e barras de som sob o mouse ----------
+document.querySelectorAll('.step,.os,.grid > div').forEach((c) => c.classList.add('glow'))
+addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || !e.target.closest) return
+  const c = e.target.closest('.glow')
+  if (c) {
+    const r = c.getBoundingClientRect()
+    c.style.setProperty('--mx', e.clientX - r.left + 'px')
+    c.style.setProperty('--my', e.clientY - r.top + 'px')
+  }
+  const w = !reduce && e.target.closest('.wave,.bt,.music .row')
+  if (w) {
+    const bars = w.querySelectorAll(w.matches('.bt') ? '.w i' : 'i')
+    const r = bars[0].parentElement.getBoundingClientRect()
+    const k = Math.floor(((e.clientX - r.left) / r.width) * bars.length)
+    for (let i = k - 2; i <= k + 2; i++) {
+      const b = bars[i]
+      if (!b) continue
+      b.classList.add('hot')
+      clearTimeout(b.cool)
+      b.cool = setTimeout(() => b.classList.remove('hot'), 260)
+    }
+  }
+}, { passive: true })
+
+// ---------- topbar: marca a seção atual e acompanha o mouse ----------
+const links = [...document.querySelectorAll('.nav .links a')]
+const ind = document.querySelector('.nav .ind')
+let here = null
+const mark = (a) => {
+  ind.style.opacity = a ? 1 : 0
+  if (!a) return
+  ind.style.width = a.offsetWidth + 'px'
+  ind.style.transform = `translateX(${a.offsetLeft}px)`
+}
+links.forEach((a) => a.addEventListener('pointerenter', () => mark(a)))
+document.querySelector('.nav .links').addEventListener('pointerleave', () => mark(here))
+const spy = () => {
+  const y = innerHeight * 0.4
+  const a = links.filter((l) => document.querySelector(l.getAttribute('href')).getBoundingClientRect().top < y).pop() ?? null
+  if (a === here) return
+  here = a
+  links.forEach((l) => l.classList.toggle('on', l === a))
+  mark(a)
+}
+addEventListener('scroll', spy, { passive: true })
+addEventListener('resize', () => mark(here))
+spy()
+
+// ---------- textos entram com blur e fade ----------
+if (document.documentElement.classList.contains('js')) {
+  // Títulos: palavra por palavra, sem perder o destaque colorido nem as quebras de linha.
+  const split = (node, c) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment()
+        for (const p of n.textContent.split(/([ \n]+)/)) {
+          if (!p.trim()) { f.append(p); continue }
+          const w = document.createElement('span')
+          w.className = 'w'
+          w.textContent = p
+          w.style.setProperty('--d', c.n++ * 70 + 'ms')
+          f.append(w)
+        }
+        n.replaceWith(f)
+      } else if (n.nodeType === 1) split(n, c)
+    }
+  }
+  const items = []
+  document.querySelectorAll('h1,h2').forEach((h) => {
+    split(h, { n: 0 })
+    h.classList.add('words')
+    items.push(h)
+  })
+  const add = (sel, base = 0, step = 0) => document.querySelectorAll(sel).forEach((el) => {
+    const i = [...el.parentElement.children].indexOf(el)
+    el.style.setProperty('--d', base + i * step + 'ms')
+    el.classList.add('rv')
+    items.push(el)
+  })
+  add('.lead', 220)
+  add('.hero-dl > *', 420, 120)
+  add('.hero .app', 300)
+  add('.strip span', 0, 80)
+  add('.step,.os', 0, 110)
+  add('.feat .vis')
+  add('.feat > div:not(.vis) > *,.feat li', 80, 90)
+  add('.grid')
+  add('.dl .fine', 100)
+  add('#faqList details', 0, 60)
+  add('.end .row', 260)
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return
+    const el = en.target
+    io.unobserve(el)
+    el.classList.add('in')
+    // Terminada a entrada, a classe sai: o elemento volta a ter só as próprias transições.
+    if (el.classList.contains('rv')) setTimeout(() => el.classList.remove('rv', 'in'), 950 + parseFloat(el.style.getPropertyValue('--d')))
+  }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' })
+  items.forEach((el) => io.observe(el))
+  // Zona de segurança: no fim da página a margem de baixo não deixaria os últimos aparecerem.
+  addEventListener('scroll', () => {
+    if (innerHeight + scrollY > document.documentElement.scrollHeight - 40) items.forEach((el) => el.classList.contains('rv') && el.classList.add('in'))
+  }, { passive: true })
+}
+window.revealReady = true
+new IntersectionObserver((es) => (near = es[0].isIntersecting)).observe(demo)
 
 // ---------- rolagem suave (mouse/trackpad no computador; nativa no celular) ----------
 const fine = matchMedia('(pointer: fine)').matches
@@ -593,7 +915,7 @@ document.addEventListener('click', (e) => {
   const el = document.querySelector(a.getAttribute('href'))
   if (!el) return
   e.preventDefault()
-  const y = el.getBoundingClientRect().top + scrollY - 70
+  const y = el.getBoundingClientRect().top + scrollY - (el.id === 'topo' ? 200 : 40)
   reduce ? scrollTo(0, y) : go(y)
 })
 }
