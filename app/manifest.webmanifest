@@ -1,6 +1,6 @@
 {
-  "name": "EasyCut",
-  "short_name": "EasyCut",
+  "name": "Evenflow",
+  "short_name": "Evenflow",
   "description": "Editor de vídeo simples para slideshows de fotos, vídeos e música.",
   "lang": "pt-BR",
   "id": "./",
@@ -12,7 +12,7 @@
   "file_handlers": [
     {
       "action": "./",
-      "accept": { "application/x-easycut": [".easycut"] },
+      "accept": { "application/x-evenflow": [".evenflow", ".easycut"] },
       "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }],
       "launch_type": "single-client"
     }

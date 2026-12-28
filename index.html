@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="larken">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%221645.27%20594.24%2082.09%2082.09%22%20width%3D%2282.09%22%20height%3D%2282.09%22%3E%0A%20%20%3Cpath%20fill%3D%22%23cbef48%22%20d%3D%22M1716.227%20668.455L1666.705%20675.415C1660.142%20676.337%201654.074%20671.765%201653.151%20665.202L1646.191%20615.679C1645.269%20609.116%201649.842%20603.048%201656.404%20602.126L1705.927%20595.166C1712.49%20594.244%201718.558%20598.816%201719.48%20605.379L1726.44%20654.902C1727.362%20661.465%201722.79%20667.533%201716.227%20668.455%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%232b3138%22%20d%3D%22M1709.443%20638.066L1679.21%20638.066C1680.82%20639.333%201682.272%20640.786%201683.54%20642.396L1683.54%20641.073L1689.091%20641.073L1689.091%20658.418L1683.54%20658.418C1683.54%20647.178%201674.427%20638.066%201663.187%20638.066L1663.187%20632.515L1693.42%20632.515C1691.81%20631.248%201690.358%20629.795%201689.091%20628.186C1685.617%20623.778%201683.54%20618.213%201683.54%20612.163L1689.091%20612.163C1689.091%20623.403%201698.203%20632.515%201709.443%20632.515Z%22%2F%3E%0A%3C%2Fsvg%3E%0A">
-<meta property="og:title" content="EasyCut — fotos e música viram vídeo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2082.09%2082.09%22%20width%3D%2282.09%22%20height%3D%2282.09%22%3E%0A%20%20%3Cpath%20fill%3D%22%23cbef48%22%20d%3D%22M70.958%2074.211L21.436%2081.171C14.873%2082.093%208.805%2077.521%207.882%2070.958L0.922%2021.435C0%2014.872%204.573%208.804%2011.135%207.882L60.658%200.922C67.221%200%2073.289%204.572%2074.211%2011.135L81.171%2060.658C82.093%2067.221%2077.521%2073.289%2070.958%2074.211%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%231a1b1d%22%20d%3D%22M64.174%2043.822L33.941%2043.822C35.551%2045.089%2037.003%2046.542%2038.271%2048.152L38.271%2046.829L43.822%2046.829L43.822%2064.174L38.271%2064.174C38.271%2052.934%2029.158%2043.822%2017.918%2043.822L17.918%2038.271L48.151%2038.271C46.541%2037.004%2045.089%2035.551%2043.822%2033.942C40.348%2029.534%2038.271%2023.969%2038.271%2017.919L43.822%2017.919C43.822%2029.159%2052.934%2038.271%2064.174%2038.271Z%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+<link rel="stylesheet" href="https://use.typekit.net/ygn7pom.css">
+<meta property="og:title" content="Evenflow — fotos e música viram vídeo">
 <meta property="og:description" content="Editor de vídeo gratuito para Mac e Windows.">
-<title>EasyCut</title>
+<title>Evenflow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="EasyCut: editor de vídeo gratuito para transformar fotos e músicas em vídeos, com cara de Premiere e DaVinci e simples para quem nunca editou.">
+<meta name="description" content="Evenflow: editor de vídeo gratuito para transformar fotos e músicas em vídeos, com cara de Premiere e DaVinci e simples para quem nunca editou.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -19,7 +20,7 @@
 @font-face{font-family:Pliant;src:url(fonts/Pliant-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 /* VOICE occasion: lançamento de um app gratuito, confiante e caloroso
    IDEA a página é o próprio editor: monitor + linha do tempo rodando, cortes na batida
-   PICTURE mock do EasyCut em loop (fotos desenhadas, transições variadas, agulha, forma de onda)
+   PICTURE mock do Evenflow em loop (fotos desenhadas, transições variadas, agulha, forma de onda)
    COLOUR Carvão #1A1B1D de fundo, Nuvem #FAFBFC de texto, Lima #CBEF48 como destaque, azul do app nos detalhes
    TYPE Pliant Bold (títulos) + Pliant (texto), JetBrains Mono só no timecode; o mock do app usa a fonte do sistema
    LAYOUT laptop: título e downloads em cima, editor em largura total embaixo; celular: título, editor, botões */
@@ -32,6 +33,9 @@ h1,h2,h3{font-family:Pliant,system-ui,sans-serif;letter-spacing:-.02em;line-heig
 h1{font-size:clamp(40px,6.2vw,76px);font-weight:600}
 h2{font-size:clamp(30px,4vw,48px);font-weight:600}
 h3{font-size:20px;font-weight:600;line-height:1.2}
+/* Títulos em Larken (Adobe Fonts). Só vale com a classe "larken", que o build-landing.cjs põe junto com o código do
+   projeto da Web: sem a fonte, o peso 400 em Pliant ficaria fraco. Subtítulos (h3), textos e botões seguem em Pliant. */
+.larken h1,.larken h2{font-family:larken,Pliant,serif;font-weight:400;letter-spacing:-.015em}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -227,14 +231,14 @@ dialog.dl.sent .dl-done{display:block}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo" viewBox="1527.16 209.65 317.51 82.09"><path fill="#fafbfc" d="M1627.544 269.268L1627.544 224.874L1657.182 224.874L1657.182 230.725L1634.349 230.725L1634.349 244.272L1655.529 244.272L1655.529 249.806L1634.349 249.806L1634.349 263.417L1657.818 263.417L1657.818 269.268Z"/><path fill="#fafbfc" d="M1671.123 263.892C1675.261 264.809 1682.964 264.31 1682.964 250.308C1662.913 250.308 1665.051 262.546 1671.123 263.892M1682.964 263.417C1682.667 264.477 1682.169 265.42 1681.469 266.247C1680.77 267.073 1679.953 267.763 1679.02 268.313C1678.088 268.866 1677.049 269.278 1675.904 269.553C1674.76 269.829 1673.593 269.968 1672.406 269.968C1670.921 269.968 1669.448 269.734 1667.986 269.268C1666.523 268.801 1665.208 268.112 1664.043 267.201C1662.876 266.29 1661.933 265.133 1661.213 263.734C1660.491 262.335 1660.131 260.682 1660.131 258.773C1660.131 246.908 1677.565 245.9 1682.964 245.533C1684.223 236.33 1670.621 237.171 1664.582 241.244L1664.582 235.71C1666.247 233.491 1690.58 227.826 1689.325 244.817C1688.54 255.445 1689.452 269.268 1689.452 269.268L1682.964 269.268Z"/><path fill="#fafbfc" d="M1698.951 243.064C1698.951 244.506 1699.417 245.555 1700.35 246.212C1701.284 246.871 1702.45 247.379 1703.849 247.739C1705.248 248.1 1706.752 248.449 1708.364 248.788C1709.975 249.128 1711.48 249.689 1712.88 250.473C1714.279 251.259 1715.444 252.393 1716.378 253.877C1717.31 255.361 1717.777 257.46 1717.777 260.173C1717.777 261.954 1717.396 263.48 1716.632 264.752C1715.869 266.025 1714.851 267.052 1713.58 267.837C1712.307 268.622 1710.845 269.205 1709.191 269.586C1707.537 269.968 1705.82 270.158 1704.04 270.158C1701.749 270.158 1699.524 269.882 1697.361 269.331C1695.198 268.781 1693.333 267.996 1691.764 266.978L1691.764 260.682C1692.4 261.107 1693.216 261.53 1694.212 261.954C1695.208 262.378 1696.28 262.749 1697.424 263.067C1698.569 263.384 1699.746 263.64 1700.954 263.83C1702.163 264.021 1703.339 264.116 1704.484 264.116C1706.35 264.116 1707.95 263.777 1709.286 263.099C1710.622 262.421 1711.29 261.233 1711.29 259.537C1711.29 258.138 1710.823 257.11 1709.89 256.453C1708.958 255.796 1707.781 255.276 1706.361 254.894C1704.94 254.513 1703.413 254.142 1701.781 253.781C1700.149 253.422 1698.643 252.838 1697.266 252.032C1695.887 251.226 1694.732 250.083 1693.799 248.597C1692.866 247.114 1692.421 245.057 1692.463 242.428C1692.463 240.775 1692.792 239.354 1693.449 238.167C1694.106 236.981 1694.986 236.005 1696.089 235.241C1697.191 234.478 1698.463 233.917 1699.905 233.555C1701.346 233.196 1702.852 233.016 1704.421 233.016C1706.498 233.016 1708.554 233.301 1710.591 233.874C1712.626 234.446 1714.41 234.921 1716.06 235.711L1716.06 241.885C1714.52 241.046 1713.017 240.425 1711.005 239.725C1708.989 239.026 1707.029 238.676 1705.12 238.676C1703.381 238.676 1701.919 239.015 1700.732 239.693C1699.544 240.372 1698.951 241.496 1698.951 243.064"/><path fill="#fafbfc" d="M1749.409 234.096L1749.409 270.094C1749.448 272.893 1749.092 275.426 1748.343 277.695C1747.593 279.963 1746.497 281.893 1745.056 283.483C1743.614 285.073 1741.867 286.302 1739.814 287.172C1737.761 288.04 1735.45 288.476 1732.884 288.476C1730.831 288.476 1728.925 288.231 1727.169 287.744C1725.411 287.256 1723.565 286.481 1721.631 285.422L1721.631 279.127C1723.328 280.27 1725.045 281.098 1726.784 281.606C1728.521 282.116 1730.435 282.348 1732.529 282.307C1739.715 282.307 1743.308 278.236 1743.308 270.094L1743.308 263.925C1742.163 266.046 1740.633 267.615 1738.718 268.632C1736.803 269.649 1734.681 270.136 1732.351 270.094C1730.653 270.052 1729.054 269.723 1727.554 269.109C1726.053 268.494 1724.75 267.583 1723.644 266.373C1722.538 265.165 1721.669 263.671 1721.039 261.89C1720.406 260.109 1720.091 258.033 1720.091 255.658L1720.091 234.096L1726.132 234.096L1726.132 255.339C1726.132 256.951 1726.348 258.371 1726.784 259.6C1727.218 260.831 1727.821 261.848 1728.59 262.653C1729.36 263.459 1730.268 264.063 1731.314 264.466C1732.361 264.869 1733.496 265.07 1734.721 265.07C1735.944 265.07 1737.079 264.869 1738.126 264.466C1739.172 264.063 1740.081 263.459 1740.851 262.653C1741.62 261.848 1742.222 260.831 1742.657 259.6C1743.091 258.371 1743.308 256.951 1743.308 255.339L1743.308 234.096Z"/><path fill="#fafbfc" d="M1785.103 253.351C1784.479 259.815 1781.345 264.915 1776.524 266.21C1769.434 268.107 1761.398 261.076 1758.564 250.506C1755.731 239.937 1759.178 229.83 1766.265 227.934C1772.245 226.326 1778.917 231.114 1782.547 239.012L1790.076 239.012C1788.48 230.212 1783.496 223.955 1771.226 223.955C1755.453 223.955 1751.73 234.294 1751.73 247.06C1751.73 259.827 1755.453 270.188 1771.226 270.188C1784.305 270.188 1789.104 263.065 1790.353 253.351Z"/><path fill="#fafbfc" d="M1821.94 234.096L1821.94 269.268L1815.839 269.268L1815.839 263.925C1814.693 266.046 1813.163 267.615 1811.248 268.632C1809.333 269.649 1807.21 270.136 1804.88 270.094C1803.182 270.052 1801.583 269.723 1800.082 269.109C1798.581 268.494 1797.278 267.583 1796.173 266.373C1795.066 265.165 1794.198 263.671 1793.567 261.89C1792.935 260.109 1792.619 258.033 1792.619 255.658L1792.619 234.096L1798.66 234.096L1798.66 255.339C1798.66 256.951 1798.877 258.371 1799.312 259.6C1799.747 260.831 1800.35 261.848 1801.119 262.653C1801.889 263.459 1802.797 264.063 1803.843 264.466C1804.89 264.869 1806.026 265.07 1807.25 265.07C1808.473 265.07 1809.609 264.869 1810.656 264.466C1811.702 264.063 1812.611 263.459 1813.381 262.653C1814.151 261.848 1814.752 260.831 1815.188 259.6C1815.621 258.371 1815.839 256.951 1815.839 255.339L1815.839 234.096Z"/><path fill="#fafbfc" d="M1834.461 256.54C1834.461 258.279 1834.461 264.53 1838.726 264.53L1844.669 264.53L1844.669 269.904L1839.096 269.904C1834.461 269.904 1829.087 269.005 1829.087 259.88L1829.087 238.969L1824.253 238.969L1824.253 234.096L1829.087 234.096L1829.087 226.846L1834.461 226.846L1834.461 234.096L1842.634 234.096L1842.634 238.969L1834.461 238.969Z"/><path fill="#cbef48" d="M1598.116 283.861L1548.594 290.821C1542.031 291.743 1535.963 287.171 1535.04 280.608L1528.08 231.085C1527.158 224.522 1531.731 218.454 1538.293 217.532L1587.816 210.572C1594.379 209.65 1600.447 214.222 1601.369 220.785L1608.329 270.308C1609.252 276.871 1604.679 282.939 1598.116 283.861"/><path fill="#2b3138" d="M1591.332 253.472L1561.099 253.472C1562.709 254.739 1564.161 256.192 1565.429 257.801L1565.429 256.479L1570.979 256.479L1570.979 273.824L1565.429 273.824C1565.429 262.584 1556.316 253.472 1545.076 253.472L1545.076 247.921L1575.309 247.921C1573.699 246.654 1572.247 245.201 1570.979 243.592C1567.506 239.184 1565.429 233.619 1565.429 227.569L1570.979 227.569C1570.979 238.809 1580.092 247.921 1591.332 247.921Z"/></symbol>
+  <symbol id="logo" viewBox="0 0 333.64 82.09"><path fill="#cbef48" d="M70.958 74.211L21.436 81.171C14.873 82.093 8.805 77.521 7.882 70.958L0.922 21.435C0 14.872 4.573 8.804 11.135 7.882L60.658 0.922C67.221 0 73.289 4.572 74.211 11.135L81.171 60.658C82.093 67.221 77.521 73.289 70.958 74.211"/><path fill="#1a1b1d" d="M64.174 43.822L33.941 43.822C35.551 45.089 37.003 46.542 38.271 48.151L38.271 46.829L43.821 46.829L43.821 64.174L38.271 64.174C38.271 52.934 29.158 43.822 17.918 43.822L17.918 38.271L48.151 38.271C46.541 37.004 45.089 35.551 43.821 33.942C40.348 29.534 38.271 23.969 38.271 17.919L43.821 17.919C43.821 29.159 52.934 38.271 64.174 38.271Z"/><path fill="#fafbfc" d="M247.328 15.51L245.749 21.648L245.5 21.648C243.503 17.045 238.46 16.176 235.651 19.188C233.259 21.772 232.48 27.232 232.029 30.888L242.048 30.888L240.92 35.446L231.488 35.446C229.479 52.234 225.937 77.574 208.201 77.574L208.201 76.378C221.176 76.378 223.782 50.384 225.813 35.446L219.235 35.446L220.363 30.888L226.49 30.888C226.501 30.809 226.512 30.741 226.523 30.662C228.182 21.005 230.337 16.774 233.62 15.036C238.28 12.565 243.413 13.569 247.328 15.51"/><path fill="#fafbfc" d="M106.724 38.115L106.724 57.846L118.14 57.846C122.607 57.846 127.074 53.441 128.749 52.448L129.059 52.448L129.059 60.079L99.278 60.079L99.278 59.893C99.589 58.404 100.519 54.868 100.519 51.269L100.519 24.217C100.519 20.619 99.589 17.082 99.278 15.593L99.278 15.407L128.873 15.407L128.873 22.976L128.564 22.976C126.888 21.984 122.421 17.641 117.953 17.641L106.724 17.641L106.724 36.068L113.673 36.068C117.953 36.068 122.172 34.33 123.848 33.834L124.034 33.834L124.034 40.287L123.848 40.287C122.172 39.791 117.953 38.115 113.673 38.115Z"/><path fill="#fafbfc" d="M129.059 29.43L129.059 29.244L139.607 29.244L139.607 29.492C139.111 30.919 138.676 33.958 139.979 37.185L147.177 54.62L154.001 37.185C155.305 34.021 154.746 30.919 154.126 29.492L154.126 29.244L160.268 29.244L160.268 29.492C159.71 30.36 158.22 32.842 157.104 35.572L147.486 60.079L143.143 60.079L133.651 37.372C132.223 34.021 130.487 30.919 129.059 29.43"/><path fill="#fafbfc" d="M164.757 42.086L179.772 41.156C179.523 35.262 177.228 30.98 172.637 30.98C167.549 30.98 165.005 36.006 164.757 42.086M158.304 44.693C158.304 35.075 164.509 28.871 172.699 28.871C181.013 28.871 185.852 35.2 185.852 43.699L164.695 43.699C164.943 51.083 168.48 56.481 175.243 56.481C178.717 56.481 182.005 55.177 185.604 51.765L185.79 51.951C183.68 56.79 178.966 60.576 172.823 60.576C165.068 60.576 158.304 54.682 158.304 44.693"/><path fill="#fafbfc" d="M195.649 60.079L187.335 60.079L187.335 59.893C187.646 58.404 188.576 54.868 188.576 51.269L188.576 38.053C188.576 34.455 187.646 30.918 187.335 29.491L187.335 29.243L194.408 29.243L194.408 34.517C197.138 30.856 200.488 28.871 204.522 28.871C209.547 28.871 214.572 31.786 214.572 39.48L214.572 51.269C214.572 54.868 215.503 58.404 215.876 59.893L215.876 60.079L207.5 60.079L207.5 59.893C207.809 58.404 208.74 54.868 208.74 51.269L208.74 40.163C208.74 34.951 205.576 32.78 202.164 32.78C199.434 32.78 196.89 34.082 194.408 36.44L194.408 51.269C194.408 54.868 195.338 58.404 195.649 59.893Z"/><path fill="#fafbfc" d="M258.43 60.079L249.991 60.079L249.991 59.893C250.364 58.404 251.295 54.868 251.295 51.269L251.295 23.597C251.295 19.998 250.364 16.586 249.805 15.221L249.744 15.035L250.984 14.849L257.127 13.98L257.127 51.269C257.127 54.868 258.058 58.404 258.43 59.893Z"/><path fill="#fafbfc" d="M283.807 44.63C283.807 37.247 280.643 30.98 275.182 30.98C269.723 30.98 266.62 37.247 266.62 44.63C266.62 52.013 269.661 58.405 275.182 58.405C280.643 58.405 283.807 52.076 283.807 44.63M260.105 44.63C260.105 34.703 266.868 28.871 275.182 28.871C283.435 28.871 290.322 34.703 290.322 44.63C290.322 54.557 283.435 60.576 275.182 60.576C266.868 60.576 260.105 54.557 260.105 44.63"/><path fill="#fafbfc" d="M288.597 29.492L288.597 29.244L298.09 29.244L298.09 29.492C297.78 31.043 297.718 34.394 298.896 37.868L304.419 54.372L310.065 37.372C308.886 34.022 307.272 30.981 306.218 29.492L306.218 29.244L315.711 29.244L315.711 29.492C315.4 31.043 315.338 34.394 316.517 37.868L321.978 54.31L327.437 38.302C328.616 34.704 328.244 31.167 327.685 29.492L327.685 29.244L333.641 29.244L333.641 29.554C332.773 30.857 331.594 32.904 330.663 35.634L322.474 60.08L318.13 60.08L311.243 40.723L304.667 60.08L300.509 60.08L292.444 37.434C291.266 34.022 289.653 30.981 288.597 29.492"/></symbol>
   <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></symbol>
   <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10 4.5v7H3v-6Zm0 13 7 1v-7H3v6Zm8 1.2 10 1.3v-8.5H11v7.2Zm0-15.4v7.2h10V3L11 4.3Z"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></symbol>
 </svg>
 
 <nav><div class="wrap nav">
-  <a class="brand" href="#topo" aria-label="EasyCut"><svg><use href="#logo"/></svg></a>
+  <a class="brand" href="#topo" aria-label="Evenflow"><svg><use href="#logo"/></svg></a>
   <div class="links"><a href="#como">Como usar</a><a href="#recursos">Recursos</a><a href="#baixar">Baixar</a><a href="#faq">Perguntas</a></div>
   <a class="btn main" href="#baixar">Baixar grátis</a>
 </div></nav>
@@ -243,7 +247,7 @@ dialog.dl.sent .dl-done{display:block}
   <div class="hero-top">
     <div>
       <h1>Fotos e música viram <span class="hl">vídeo</span> em minutos.</h1>
-      <p class="lead">Arraste as pastas da viagem, escolha a música e o EasyCut monta tudo na batida. Quando quiser ir além, ele tem linha do tempo, cor e recursos de quem edita no Premiere e no DaVinci.</p>
+      <p class="lead">Arraste as pastas da viagem, escolha a música e o Evenflow monta tudo na batida. Quando quiser ir além, ele tem linha do tempo, cor e recursos de quem edita no Premiere e no DaVinci.</p>
     </div>
     <div class="hero-dl">
       <div class="row" id="heroBtns"></div>
@@ -251,8 +255,8 @@ dialog.dl.sent .dl-done{display:block}
     </div>
   </div>
 
-  <div class="app" aria-label="Demonstração do EasyCut montando um vídeo">
-    <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><b>EasyCut</b><span>Arquivo</span><span>Editar</span><span class="tabs"><span class="on">Edição</span><span>Cor</span><span>Exportar</span></span><span class="exp">Exportar</span></div>
+  <div class="app" aria-label="Demonstração do Evenflow montando um vídeo">
+    <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><b>Evenflow</b><span>Arquivo</span><span>Editar</span><span class="tabs"><span class="on">Edição</span><span>Cor</span><span>Exportar</span></span><span class="exp">Exportar</span></div>
     <div class="app-body">
       <div class="pane"><h4>Projeto · Viagem</h4><div class="media" id="media"></div></div>
       <div class="monitor">
@@ -260,7 +264,7 @@ dialog.dl.sent .dl-done{display:block}
         <div style="display:flex;justify-content:space-between;align-items:center"><span class="tc" id="tc">00:00:00:00</span><span style="font-size:12px;color:#9a9aa3" id="trName">Dissolver</span></div>
       </div>
       <div class="pane"><h4>Propriedades</h4>
-        <div class="prop">Ken Burns <b id="kbType">Aproximar</b></div>
+        <div class="prop">FlowMove <b id="kbType">Aproximar</b></div>
         <div class="prop">Distância <b>12 %</b></div>
         <div class="prop">Duração <b>2,4 s</b></div>
         <div class="prop">Transição <b id="trProp">Dissolver</b></div>
@@ -278,7 +282,7 @@ dialog.dl.sent .dl-done{display:block}
   <p class="lead" style="margin-top:14px">O caminho automático vem primeiro. Tudo o que ele faz continua editável depois.</p>
   <div class="steps">
     <div class="step"><div class="demo"><div class="files" id="files"></div><div class="folder"><span>Viagem › Dia 1</span></div></div><span class="n">1. Arraste</span><h3>Jogue as pastas inteiras</h3><p>Fotos, vídeos e músicas, do jeito que estão no computador. As subpastas viram pastas no projeto.</p></div>
-    <div class="step"><div class="demo"><div class="bt" id="bt"></div></div><span class="n">2. Slideshow</span><h3>Um clique monta o vídeo</h3><p>Escolha um estilo e a música. Cada foto ganha movimento, as transições variam e os cortes caem na batida.</p></div>
+    <div class="step"><div class="demo"><div class="bt" id="bt"></div></div><span class="n">2. FlowMode</span><h3>Um clique monta o vídeo</h3><p>Escolha um estilo e a música. Cada foto ganha movimento, as transições variam e os cortes caem na batida.</p></div>
     <div class="step"><div class="demo"><div class="ex"><div class="card"><div class="t"><span>Viagem.mp4 · Full HD</span><span class="tc" style="font-size:12px">YouTube</span></div><div class="bar"><i></i></div><div class="done">Pronto. Salvo na pasta do projeto.</div></div></div></div><span class="n">3. Exporte</span><h3>MP4 pronto para postar</h3><p>Formatos para YouTube, Reels, Feed, TikTok e WhatsApp, com o tamanho certo de cada um.</p></div>
   </div>
 </div></section>
@@ -295,13 +299,13 @@ dialog.dl.sent .dl-done{display:block}
   <div class="feat rev">
     <div class="vis"><div class="music" id="music"></div></div>
     <div><h3 style="font-size:28px">A música termina no final de verdade</h3>
-      <p>O EasyCut ouve a música, acha as batidas e emenda o começo com o final verdadeiro, no mesmo compasso. O vídeo acaba junto com o último acorde, sem fade cortado no meio.</p>
+      <p>O Evenflow ouve a música, acha as batidas e emenda o começo com o final verdadeiro, no mesmo compasso. O vídeo acaba junto com o último acorde, sem fade cortado no meio.</p>
       <ul><li>Final automático com emenda na batida</li><li>Encaixe dos cortes na batida: a cada 1, 2, 4 ou 8 tempos</li><li>Volume em dB e forma de onda nítida em qualquer zoom</li></ul>
     </div>
   </div>
   <div class="grid">
     <div><h3>Linha do tempo de editor</h3><p>Seleção por retângulo, navalha, alças de fade, sequências em abas, áudio e vídeo vinculados.</p></div>
-    <div><h3>Ken Burns ajustável</h3><p>Aproximar, afastar ou deslizar, com distância, velocidade e ritmo. Crescer, Encolher e Mover com gráfico da curva.</p></div>
+    <div><h3>FlowMove ajustável</h3><p>Aproximar, afastar ou deslizar, com distância, velocidade e ritmo. Crescer, Encolher e Mover com gráfico da curva.</p></div>
     <div><h3>Edição em grupo</h3><p>Selecione vários clipes e mude duração, enquadramento, efeitos e transições de todos de uma vez.</p></div>
     <div><h3>Títulos e artes</h3><p>Modelos de título, GC, cartelas e créditos com prévia animada antes de colocar no vídeo.</p></div>
     <div><h3>Seguro em PC simples</h3><p>Salva sozinho a cada 3 minutos, guarda cópia de emergência e se recupera de erros sem perder o projeto.</p></div>
@@ -327,7 +331,7 @@ dialog.dl.sent .dl-done{display:block}
 </div></section>
 
 <footer><div class="wrap">
-  <a class="brand" href="#topo" aria-label="EasyCut"><svg style="height:28px"><use href="#logo"/></svg></a>
+  <a class="brand" href="#topo" aria-label="Evenflow"><svg style="height:28px"><use href="#logo"/></svg></a>
   <a href="https://github.com/alvaroMooold/easy-cut-releases/releases">Versões e novidades</a>
   <a href="https://alvaromooold.github.io/easy-cut-releases/app/">Versão online</a>
   <span style="margin-left:auto">Feito no Brasil · gratuito</span>
@@ -335,7 +339,7 @@ dialog.dl.sent .dl-done{display:block}
 
 <dialog class="dl" id="dlBox" aria-labelledby="dlTitle">
   <div class="dl-in">
-    <div class="dl-head"><svg id="dlIcon"><use href="#win"/></svg><h3 id="dlTitle">Baixar o EasyCut</h3></div>
+    <div class="dl-head"><svg id="dlIcon"><use href="#win"/></svg><h3 id="dlTitle">Baixar o Evenflow</h3></div>
     <p class="dl-meta" id="dlMeta"></p>
     <div class="dl-pick" id="dlPick"></div>
     <ol class="dl-steps" id="dlSteps"></ol>
@@ -349,7 +353,7 @@ dialog.dl.sent .dl-done{display:block}
 
 <script>
 {
-const VERSION = '0.6.0'
+const VERSION = '0.7.0'
 const REL = 'https://github.com/alvaroMooold/easy-cut-releases/releases'
 const file = (n) => `${REL}/download/v${VERSION}/${n}`
 document.querySelectorAll('.ver').forEach((e) => (e.textContent = VERSION))
@@ -359,9 +363,9 @@ const isWin = /Windows/.test(ua)
 
 // ---------- downloads (separados por sistema) ----------
 const OS = [
-  { id: 'arm', icon: 'apple', name: 'Mac com Apple Silicon', note: 'M1, M2, M3 e M4. Macs de 2020 em diante.', file: `EasyCut-${VERSION}-mac-arm64.dmg`, mac: true },
-  { id: 'intel', icon: 'apple', name: 'Mac com Intel', note: 'Macs mais antigos. Veja em  › Sobre este Mac.', file: `EasyCut-${VERSION}-mac-x64.dmg`, mac: true },
-  { id: 'win', icon: 'win', name: 'Windows 10 e 11', note: '64 bits. Atualiza sozinho quando sai versão nova.', file: `EasyCut-Setup-${VERSION}.exe`, win: true },
+  { id: 'arm', icon: 'apple', name: 'Mac com Apple Silicon', note: 'M1, M2, M3 e M4. Macs de 2020 em diante.', file: `Evenflow-${VERSION}-mac-arm64.dmg`, mac: true },
+  { id: 'intel', icon: 'apple', name: 'Mac com Intel', note: 'Macs mais antigos. Veja em  › Sobre este Mac.', file: `Evenflow-${VERSION}-mac-x64.dmg`, mac: true },
+  { id: 'win', icon: 'win', name: 'Windows 10 e 11', note: '64 bits. Atualiza sozinho quando sai versão nova.', file: `Evenflow-Setup-${VERSION}.exe`, win: true },
   { id: 'web', icon: 'globe', name: 'Sem instalar', note: 'No Chrome ou no Edge. Dá para instalar como app pelo navegador.', href: 'https://alvaromooold.github.io/easy-cut-releases/app/', label: 'Abrir versão online' }
 ]
 const mine = (o) => (isMac && o.mac) || (isWin && o.win)
@@ -382,14 +386,14 @@ document.getElementById('heroBtns').innerHTML = isWin
 // ---------- confirmação de download ----------
 const STEPS = {
   win: [
-    'Abra o arquivo <b>EasyCut-Setup</b> que foi baixado.',
-    'Se aparecer <b>“O Windows protegeu o computador”</b>, clique em <b>Mais informações › Executar assim mesmo</b>. O EasyCut é gratuito e ainda não tem assinatura paga da Microsoft.',
+    'Abra o arquivo <b>Evenflow-Setup</b> que foi baixado.',
+    'Se aparecer <b>“O Windows protegeu o computador”</b>, clique em <b>Mais informações › Executar assim mesmo</b>. O Evenflow é gratuito e ainda não tem assinatura paga da Microsoft.',
     'Escolha <b>Apenas para mim</b> e siga o instalador. As próximas versões chegam sozinhas.'
   ],
   mac: [
-    'Abra o arquivo <b>.dmg</b> e arraste o EasyCut para <b>Aplicativos</b>.',
-    'Na primeira vez, clique com o botão direito no EasyCut › <b>Abrir</b>. No macOS 15 ou mais novo: <b>Ajustes do Sistema › Privacidade e Segurança › Abrir Mesmo Assim</b>.',
-    'Pronto. Quando sair versão nova, o EasyCut avisa.'
+    'Abra o arquivo <b>.dmg</b> e arraste o Evenflow para <b>Aplicativos</b>.',
+    'Na primeira vez, clique com o botão direito no Evenflow › <b>Abrir</b>. No macOS 15 ou mais novo: <b>Ajustes do Sistema › Privacidade e Segurança › Abrir Mesmo Assim</b>.',
+    'Pronto. Quando sair versão nova, o Evenflow avisa.'
   ]
 }
 const box = document.getElementById('dlBox')
@@ -400,7 +404,7 @@ const showDl = (id) => {
   chosen = o
   const mac = !!o.mac
   document.getElementById('dlIcon').innerHTML = `<use href="#${o.icon}"/>`
-  document.getElementById('dlTitle').textContent = mac ? 'Baixar o EasyCut para Mac' : 'Baixar o EasyCut para Windows'
+  document.getElementById('dlTitle').textContent = mac ? 'Baixar o Evenflow para Mac' : 'Baixar o Evenflow para Windows'
   document.getElementById('dlMeta').textContent = `Versão ${VERSION} · ${o.file} · gratuito, sem cadastro`
   // Mac: escolha do chip dentro da própria janela.
   const pick = document.getElementById('dlPick')
@@ -538,10 +542,10 @@ document.getElementById('music').innerHTML =
 // ---------- perguntas ----------
 const FAQ = [
   ['É gratuito mesmo?', 'Sim. Sem assinatura, sem cadastro e sem marca d’água no vídeo exportado.'],
-  ['Preciso saber editar?', 'Não. Arraste as pastas, clique em Slideshow, escolha um estilo e uma música. O vídeo sai pronto, com movimento nas fotos, transições variadas e cortes na batida. Depois, se quiser, ajuste o que quiser na linha do tempo.'],
+  ['Preciso saber editar?', 'Não. Arraste as pastas, clique em FlowMode, escolha um estilo e uma música. O vídeo sai pronto, com movimento nas fotos, transições variadas e cortes na batida. Depois, se quiser, ajuste o que quiser na linha do tempo.'],
   ['Qual arquivo eu baixo?', 'Windows: o .exe. Mac: veja em  › Sobre este Mac. Se aparecer “Chip Apple M…”, baixe Apple Silicon; se aparecer “Processador Intel”, baixe Intel.'],
   ['Funciona com fotos do iPhone?', 'Sim. Fotos HEIC abrem direto, e vídeos MP4, MOV, M4V, WebM e MKV também. O som dos vídeos entra num clipe de áudio vinculado, como no Premiere.'],
-  ['Meu computador é simples. Vai rodar?', 'O EasyCut foi pensado para isso: controla a memória, tem Modo leve e salva sozinho a cada 3 minutos. Se algo travar, ele se recupera e oferece a cópia de emergência na tela inicial.'],
+  ['Meu computador é simples. Vai rodar?', 'O Evenflow foi pensado para isso: controla a memória, tem Modo leve e salva sozinho a cada 3 minutos. Se algo travar, ele se recupera e oferece a cópia de emergência na tela inicial.'],
   ['Minhas fotos vão para a internet?', 'Não. Tudo fica no seu computador. A versão online também trabalha com a pasta local, pelo próprio navegador, sem enviar arquivos.'],
   ['Por que o Mac ou o Windows pedem confirmação?', 'Porque o app ainda não tem a assinatura paga da Apple e da Microsoft. É só confirmar na primeira vez, como explicado na seção Baixar.'],
   ['Como recebo as próximas versões?', 'No Windows ele baixa sozinho e mostra “Reiniciar para atualizar”. No Mac aparece um botão para baixar a versão nova. Os avisos chegam pelo sino do app.']
